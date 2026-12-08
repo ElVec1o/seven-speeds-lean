@@ -1,0 +1,148 @@
+# Full clean rebuild: every module of this repository is compiled from the shipped sources in one workflow run.
+# Only Mathlib and its dependencies come from `lake exe cache get`. No actions cache is used.
+# Compiled files pass between jobs of the same run as artifacts.
+name: clean-rebuild
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "trial (base, P241, two small primes) or full"
+        type: choice
+        options: [trial, full]
+        default: trial
+      heavy_runner:
+        description: "runner for the seven largest primes (full mode)"
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm]
+        default: ubuntu-24.04
+permissions:
+  contents: read
+
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      heavy: ${{ steps.plan.outputs.heavy }}
+      light: ${{ steps.plan.outputs.light }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          HEAVY_RUNNER: ${{ inputs.heavy_runner }}
+        run: |
+          grep -v "  .gitignore$" SHA256SUMS | sha256sum -c --quiet -   # the .gitignore line of the release does not match; reported
+          python3 scripts/ci/verify.py scan
+          python3 scripts/ci/plan.py matrix ${{ inputs.mode }} | tee -a "$GITHUB_OUTPUT"
+          python3 scripts/ci/plan.py lists out base
+      - run: scripts/ci/setup.sh
+      - run: scripts/ci/build.sh out/base.txt base
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-base
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-base
+          path: |
+            out/oleans-base.tar
+            out/ledger-base.tsv
+          overwrite: true
+
+  heavy:
+    needs: base
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.base.outputs.heavy) }}
+    uses: ./.github/workflows/heavy-prime.yml
+    with:
+      prime: ${{ matrix.prime }}
+      runner: ${{ matrix.runner }}
+      prefix: ${{ matrix.prefix }}
+
+  light:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: ${{ fromJSON(needs.base.outputs.light) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-base
+          path: out/in
+      - run: |
+          tar -xf out/in/oleans-base.tar -C lean
+          python3 scripts/ci/plan.py lists out light-${{ matrix.pack }}
+          scripts/ci/build.sh out/light-${{ matrix.pack }}.txt light-${{ matrix.pack }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-light-${{ matrix.pack }}
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-light-${{ matrix.pack }}
+          path: |
+            out/oleans-*.tar
+            out/ledger-*.tsv
+          overwrite: true
+
+  final:
+    needs: [base, heavy, light]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: oleans-*
+          merge-multiple: true
+          path: out/in
+      - name: assemble, build the top modules and the negative controls
+        run: |
+          for t in out/in/oleans-*.tar; do tar -xf "$t" -C lean; rm "$t"; done
+          S=""; [ "${{ inputs.mode }}" = trial ] && S="-trial"
+          python3 scripts/ci/plan.py lists out final$S
+          python3 scripts/ci/plan.py lists out neg$S
+          scripts/ci/build.sh out/final$S.txt final
+          scripts/ci/build.sh out/neg$S.txt neg
+          cp out/ledger-final.tsv out/ledger-neg.tsv out/in/
+      - name: every module was compiled in this run
+        run: |
+          python3 scripts/ci/verify.py ledger out/in ${{ inputs.mode }}
+          python3 scripts/ci/verify.py scan
+      - name: axioms of the four main theorems
+        if: inputs.mode == 'full'
+        run: |
+          {
+            echo "import LRSpectrumFull.Sext7.Final7b"
+            for t in theoremA7_unconditional theoremA7prim_unconditional theoremA7_iff_unconditional ML_shapes7_eq_unconditional; do
+              echo "#print axioms LRSpectrumFull.Sext7.$t"
+            done
+          } > out/Axioms.lean
+          cd lean
+          LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)" "$(lake env which lean)" ../out/Axioms.lean | tee ../out/axioms.txt
+          python3 ../scripts/ci/verify.py axioms ../out/axioms.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: |
+            out/ledger-all.tsv
+            out/axioms.txt
+            out/logs
+          overwrite: true

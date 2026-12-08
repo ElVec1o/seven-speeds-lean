@@ -1,0 +1,77 @@
+# One large prime: all modules before `Top` in one job, `Top` and what follows in another.
+name: heavy-prime
+on:
+  workflow_call:
+    inputs:
+      prime: { required: true, type: string }
+      runner: { required: true, type: string }
+      prefix: { required: false, type: string, default: "" }
+permissions:
+  contents: read
+
+jobs:
+  body:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-base
+          path: out/in
+      - run: |
+          tar -xf out/in/oleans-base.tar -C lean
+          python3 scripts/ci/plan.py lists out body-${{ inputs.prime }}
+          scripts/ci/build.sh out/body-${{ inputs.prime }}.txt body-${{ inputs.prime }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ inputs.prefix }}body-${{ inputs.prime }}
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.prefix }}oleans-body-${{ inputs.prime }}
+          path: |
+            out/oleans-*.tar
+            out/ledger-*.tsv
+          overwrite: true
+
+  top:
+    needs: body
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: oleans-base
+          path: out/in
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.prefix }}oleans-body-${{ inputs.prime }}
+          path: out/in
+      - run: |
+          tar -xf out/in/oleans-base.tar -C lean
+          tar -xf out/in/oleans-body-${{ inputs.prime }}.tar -C lean
+          python3 scripts/ci/plan.py lists out top-${{ inputs.prime }}
+          scripts/ci/build.sh out/top-${{ inputs.prime }}.txt top-${{ inputs.prime }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ inputs.prefix }}top-${{ inputs.prime }}
+          path: |
+            out/logs
+            out/ledger-*.tsv
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.prefix }}oleans-top-${{ inputs.prime }}
+          path: |
+            out/oleans-*.tar
+            out/ledger-*.tsv
+          overwrite: true
