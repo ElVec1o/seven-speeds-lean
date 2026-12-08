@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\emergencystretch=3em
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\nd}[1]{\lVert #1\rVert}
+\newcommand{\ML}{\mathrm{ML}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Pc}{\mathcal{P}}
+
+\title{Seven speeds with loneliness at most $1/8$:\\ a Lean~4 development of the classification}
+\author{Vico Bonfioli\thanks{Produced with an AI system; see the section ``Use of AI'' before the references.}}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent For positive integer speeds $v_1,\dots,v_7$, repetitions allowed, let $\ML(v)=\max_t\min_i\nd{tv_i}$, where $\nd{x}$ is the distance from $x$ to the nearest integer. The statement treated here is: $\ML(v)\le 1/8$ if and only if $v$ is, up to order, a positive integer multiple of $(1,2,3,4,5,6,7)$, $(1,2,3,4,5,7,12)$ or $(1,4,5,6,7,11,13)$. The three sets are in Goddyn and Wong's paper on tight instances. That there are no others is \emph{not} a new statement: it was announced by L.~Marshall (29 October 2026, computer-assisted, unrefereed), derived in the repository \emph{solved-conjectures} of the GitHub account 1337isnot1337 (November 2026), and it follows from the seven-speed classification below $1/7$ of Yi, Gill, Kim and Bu (arXiv:2610.40694, version~3). We claim no priority for the mathematical statement. We are not aware of a complete formal proof in any of these. We give a Lean~4 proof of the statement and of its converse, checked by the kernel, with no unproved mathematical hypothesis. It uses the lonely runner bound for six speeds (a theorem of Barajas and Serra, proved again inside the development), a Dirichlet bound $28^6$ on primitive solutions, and finite certificates at $27$ primes from $71$ to $241$. The test applied at each prime, on a grid of denominator $6p$, and the argument that lifts its answer back to the integers follow the repository's treatment of eight speeds.
+
+\medskip\noindent\textbf{State at the date of this paper.} Both directions are built in the author's development tree, and the printed axiom lists of the final theorems contain only the three standard axioms of Lean and Mathlib used there. All $27$ certificates are built. The released sources have been compiled afresh for all modules except the certificates of $22$ of the primes, whose earlier compiled files were reused; a full clean rebuild is pending (Section~\ref{sec:lean}). The paper has not been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{Provenance.} An AI system (Claude, Anthropic) produced the Lean code, the certificate generator, the programs, the written proofs and the text; the questions and research directions came from the author. No independent human referee has read the paper.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Setting and statement}
+The Lonely Runner Conjecture of Wills~\cite{W}, in the form used here, says that $\ML(v)\ge 1/(k+1)$ for every choice of $k$ distinct positive integer speeds $v$. The set $\{1,\dots,k\}$ attains the bound. A set with $\ML=1/(k+1)$ is called \emph{tight}~\cite{GW}. Here $k=7$ (``eight runners'', one of them standing still). Goddyn and Wong write $n$ for the number of runners, so $n=k+1=8$ in their notation. We use \emph{vectors} $v\in\ZZ_{>0}^7$, so repeated speeds are allowed. A vector is \emph{primitive} if the only positive integer dividing all its entries is $1$. Let
+\[
+\mathcal S=\{(1,2,3,4,5,6,7),\ (1,2,3,4,5,7,12),\ (1,4,5,6,7,11,13)\}.
+\]
+We call the elements of $\mathcal S$ the \emph{shapes}; the word is only an abbreviation.
+
+\begin{theorem}\label{thm:main}
+Let $v\in\ZZ_{>0}^7$. Then $\ML(v)\le 1/8$ if and only if there are $c\in\ZZ_{>0}$, $x\in\mathcal S$ and a permutation $\sigma$ of the indices with $v_{\sigma j}=c\,x_j$ for all $j$. In that case $\ML(v)=1/8$.
+\end{theorem}
+
+\noindent\emph{Status.} Lean-verified in the development tree, both directions, standard axioms (Table~\ref{tab:status}; the limits of this check are in Section~\ref{sec:lean}). In primitive form the ``only if'' assertion is: a primitive $v$ with $\ML(v)\le1/8$ is a permutation of a shape. No distinctness hypothesis is made; it follows from the conclusion. The statement concerns positive integer speeds only.
+
+\medskip Theorem~\ref{thm:main} contains the bound $\ML(v)\ge1/8$ for seven speeds: if $\ML(v)<1/8$, the theorem would give $\ML(v)=1/8$. This bound is not new. It was proved by Rosenfeld~\cite{R8}.
+
+\subsection{Earlier work and what this paper adds}\label{sec:prior}
+\paragraph{The three sets.} Goddyn and Wong~\cite[Section~1]{GW} report a computer search for tight vectors with $n\le20$ and largest speed at most $40$; for $n=8$ the sets other than $\{1,\dots,7\}$ found there are $\{1,4,5,6,7,11,13\}$ and $\{1,2,3,4,5,7,12\}$. In the part of~\cite{GW} that we read, neither set is attributed to an earlier author. Zhang~\cite[version~3, Section~1.2]{Z} states that Wills found $\{1,2,3,4,5,7,12\}$ and that Goddyn and Wong ``listed further tight sets such as'' $\{1,4,5,6,7,11,13\}$; in the proof of its Theorem~6.4 it calls the tightness of the latter classical and cites~\cite{GW}. Version~2 of the same preprint had attributed $\{1,4,5,6,7,11,13\}$ to Wills; version~3, in the passages we searched and read, does not. We have not read Wills's papers, so we make no attribution of our own beyond what these texts say. The second set also follows from their criterion for replacing one speed $r$ of $\{1,\dots,n-1\}$ by $mr$~\cite[Theorem~2.3]{GW}: with $n=8$, $r=6$, $m=2$ the condition is $\gcd(6,b)>1$ for $b\in\{2,3\}$. A bounded search does not exclude further sets with large speeds. We claim none of the three sets as new.
+
+\paragraph{The classification.} The statement of Theorem~\ref{thm:main} has been announced before, three times, in unrefereed computer-assisted work.
+\begin{itemize}[leftmargin=2em]
+\item Marshall~\cite[Theorem~B2]{M}, first dated 29 October 2026, states that a seven-tuple of positive integers with $\ML\le1/8$ is a dilate of a permutation of one of the three tuples. The argument uses a strict form of the bound of Malikiosis, Santos and Schymura (total bound $29^6$), the six-speed lonely runner bound, and finite checks at primes up to $1153$ by programs; no formal proof is given. This is the earliest announcement that we know.
+\item The repository~\cite{R1337}, folder \texttt{tight-seven-speeds} (first committed 18 November 2026), derives the same classification and asks that Marshall's work be cited for it. As read on 8 December 2026, that page says that exhaustiveness and the full classification remain open in Lean. The repository contains Lean files for parts of its argument, including per-prime search tables; we did not build them, and its Lean status may change.
+\item Yi, Gill, Kim and Bu~\cite[version~3 of 3 December 2026, Theorem~15.9 and Corollary~15.10]{YGB} classify the primitive seven-speed sets with $\ML<1/7$, computer-assisted, and obtain the tight classification as a corollary. We know of no formalization of that part.
+\end{itemize}
+\noindent We have not checked any of these proofs. We claim no priority for the mathematical statement.
+
+\paragraph{The $6p$ device.} The folder \texttt{tight-eight-speeds} of the same repository proves the corresponding statement for eight speeds by a ``mixed-modulus assertion'' (at each prime $p$ a vector either has a strict witness on the grid of denominator $6p$, obtained after filtering residues modulo $2$ and $3$ and combining them as $c\equiv 3a+4b\pmod 6$, or is a signed permuted unit multiple of the tight set modulo $6p$), followed by a step called ``lifting the direction'', which rounds to an integer vector and uses the lonely runner bounds for fewer speeds to force the two vectors to be parallel. The per-prime criterion of Section~\ref{sec:prime} and the lift of Lemma~\ref{lem:lift} are this device, applied to seven speeds. With it the six-speed value classification and the plane enumeration are not needed. The device is theirs; we do not claim it.
+
+\paragraph{What this paper contributes.} (i) A formal Lean~4 statement and proof of the equivalence in Theorem~\ref{thm:main}, in which every mathematical input is itself proved in Lean from the standard axioms. (ii) A soundness proof in Lean of the search procedure, so that the kernel checks the finite case analysis and need not trust the program that produced it. (iii) An elementary height bound $28^6$ that needs only the six-speed lonely runner bound. It is a bound of the same kind as the one Marshall~\cite{M} takes from~\cite{MSS}, and it is weaker (larger by a factor of about $303$) than the norm bound of~\cite{R1337}; it is used because it is short to formalize. We did not run the programs of~\cite{M,R1337,YGB}, so the agreement of the results is an agreement of statements.
+
+\paragraph{Other inputs and our own earlier work.} The lonely runner bound for six speeds is due to Barajas and Serra~\cite{BS}. The development proves it again in Lean, following their paper; several printed intermediate statements needed local repairs, none of which affects their theorem; they are not listed here. Earlier releases by the author are a Lean development of the five-speed spectrum~\cite{F5} and a Lean library~\cite{NT} that contains, among other things, the classification of six distinct speeds with $\ML\le1/7$ as multiples of $(1,\dots,6)$. Theorem~\ref{thm:main} does not use that classification. The present development reuses a few modules of both and the pattern of the per-prime certificates of~\cite{NT}. The method of reducing a lonely runner question to finite computations modulo primes through a bound on the product of the speeds is that of Rosenfeld~\cite{R8}.
+
+\subsection{Idea of the proof}\label{sec:idea}
+Read the speeds modulo one prime $p$ that divides none of them. If no time with denominator $6p$ makes all seven runners strictly farther than $1/8$ from the origin, then a finite search shows that the residues are, up to signs and one common unit, the residues of one of the three shapes, compatibly modulo $p$ and modulo $6$. By the Chinese remainder theorem there is then a rational time $\beta/(6p)$ at which each speed is, modulo $1$, equal to $\pm x_j/(6p)$, so the vector $v$ is very close to a multiple of an integer vector. If that integer vector were not parallel to $v$, the six-speed bound would force $\ML(v)\ge 1/7$ minus a small error, which exceeds $1/8$. So $v$ is parallel to it, and equals the shape. Such a prime exists because a primitive solution has bounded entries, so their product cannot be divisible by all the primes in the list.
+
+\subsection{Outline of the proof}\label{sec:outline}
+Five steps; $v$ is primitive with $\ML(v)\le1/8$.
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Height} (Lemma~\ref{lem:height}): every $v_i\le 28^6$.
+\item \textbf{A good prime} (Lemma~\ref{lem:count}): some $p$ in a list $\Pc$ of $27$ primes divides no $v_i$.
+\item \textbf{Per-prime statement} $A(p)$ (Section~\ref{sec:prime}): for that $p$ there are a shape $x$, a permutation $\sigma$, signs $\varepsilon_j$ and $\beta\in\ZZ$ with $6p\mid \beta v_{\sigma j}-\varepsilon_j x_j$. This is the only computer-assisted step.
+\item \textbf{Lift} (Lemma~\ref{lem:lift}): then $v_{\sigma j}=x_j$.
+\item \textbf{Reduction and converse} (Section~\ref{sec:assembly}): divide by the gcd; check $\ML=1/8$ on the three shapes.
+\end{enumerate}
+
+\subsection{A worked instance}\label{sec:worked}
+We prove $\ML(1,2,3,4,5,7,12)=1/8$ by hand. At $t=1/8$ no speed is divisible by $8$, so every distance is at least $1/8$ and $\ML\ge1/8$. For the upper bound, take any real $t$. By Dirichlet's theorem there is $k\in\{1,\dots,7\}$ with $\nd{kt}\le1/8$. If $k\ne 6$, then $k$ is one of the speeds and we are done. Let $k=6$ and write $t=(j+e)/6$ with $j\in\ZZ$, $|e|\le1/8$, and $j=6a+r$, $0\le r\le5$. Suppose all seven speeds are at distance greater than $1/8$.
+For $r=0$, $t=a+e/6$, so $\nd t\le 1/48$. For $r=3$, $2t\equiv(3+e)/3$, so $\nd{2t}\le 1/24$. For $r=2$ or $4$, $j$ is even and $3t=(j+e)/2$, so $\nd{3t}\le 1/16$. For $r=1$ we have $t\equiv(1+e)/6$, hence $\nd{12t}=\nd{2e}=2|e|$, which forces $|e|>1/16$. Next $5t\equiv(5+5e)/6$ is at distance $(1-5e)/6$ from $1$, which forces $e<1/20$; and $7t\equiv(1+7e)/6$ has distance $|1+7e|/6$ from $0$, which forces $e>-1/28$ or $e<-1/4$. Hence $-1/28<e<1/20$, contradicting $|e|>1/16$. The case $r=5$ is the case $r=1$ with $t$ replaced by $-t$. \qed
+
+\medskip The third shape is treated in the same way, with the two missing values $k=2$ and $k=3$; those cases are longer and are in Lean.
+
+\subsection{Conventions}\label{sec:conv}
+\begin{center}\small
+\begin{tabular}{l p{0.74\textwidth}}
+\toprule
+symbol & meaning \\
+\midrule
+$\nd{x}$ & distance from the real number $x$ to the nearest integer\\
+$\ML(u)$ & $\max_t\min_i\nd{tu_i}$ for an integer vector $u$ (Lean takes the supremum)\\
+$\mathcal S$, $x$ & the three shapes; one of them, with $x_1=1$ and $x_j\le13$\\
+$p$, $h$ & a prime; $h=(p-1)/2$\\
+$\sigma$, $\varepsilon_j$, $\beta$ & a permutation of $\{1,\dots,7\}$; signs $\pm1$; an integer multiplier\\
+$\Pc$ & the list of $27$ primes of Lemma~\ref{lem:count}\\
+\bottomrule
+\end{tabular}
+\end{center}
+A \emph{strict witness} for $v$ is a time $t$ with $\nd{tv_i}>1/8$ for all $i$. Thus $\ML(v)\le1/8$ means that $v$ has no strict witness. $\ML(u)$ depends only on the set of absolute values of the entries of $u$. We write $\mathrm{LR}(m)$ for the statement that $m$ distinct positive integer speeds have $\ML\ge1/(m+1)$.
+
+\section{Height bound and choice of a prime}\label{sec:height}
+\noindent This section bounds the entries of a primitive solution and deduces that one of $27$ primes divides none of them. It needs only $\mathrm{LR}(6)$. It also states the two-direction lemma, which is used again in Section~\ref{sec:lift}.
+
+\begin{lemma}[Two directions]\label{lem:two}
+Let $k\ge1$ and assume $\mathrm{LR}(k)$. Let $v,w\in\ZZ^{k+1}$ with all $v_i\ne0$, not parallel, and let $t,\delta$ be real with $|w_i-tv_i|\le\delta$ for all $i$. Then $\ML(v)\ge 1/(k+1)-\delta/2$.
+\end{lemma}
+\begin{proof}
+Replace each planar point $P_i=(v_i,w_i)$ by $\pm P_i$ so that all lie in one half plane. Since $v,w$ are not parallel, there are at least two directions; take two of them, $P_a$ and $P_b$, adjacent in angular order. No $\pm P_i$ points strictly between them. The linear form $f(P)=\det(P_a+P_b,P)$ therefore vanishes on no $P_i$, and $f(P_a)=-f(P_b)$. So there are integers $\alpha,\gamma$ such that $u=\alpha v+\gamma w$ has no zero entry and $|u_a|=|u_b|$. Then $u$ has at most $k$ distinct absolute values; adding further distinct speeds if necessary only lowers $\ML$, so $\mathrm{LR}(k)$ gives $\ML(u)\ge1/(k+1)$. Now let $s$ be any time, $c$ the integer nearest to $s\gamma$, and $\tau=s\alpha+(s\gamma-c)t$. A direct expansion gives
+\[
+u_is = v_i\tau+(s\gamma-c)(w_i-tv_i)+cw_i ,
+\]
+so $\nd{u_is}\le\nd{v_i\tau}+\delta/2$ for every $i$. Hence $\ML(u)\le\ML(v)+\delta/2$.
+\end{proof}
+\noindent This is the planar coalescing and transfer argument of Yi, Gill and Bu, version~1 of~\cite{YGB} (Lemmas~11.2 and~11.3 there); we state it for the special case needed.
+
+\begin{lemma}[Height]\label{lem:height}
+Assume $\mathrm{LR}(6)$. A primitive $v\in\ZZ_{>0}^7$ with $\ML(v)\le1/8$ has $v_i\le28^6=481\,890\,304$ for every $i$.
+\end{lemma}
+\begin{proof}
+Suppose $v_m>28^6$. By Dirichlet's theorem on simultaneous approximation, in its strict form, there is an integer $q$, $0<q\le 28^6$, with $\nd{qv_i/v_m}<1/28$ for the six $i\ne m$. Put $t=q/v_m$ and let $w_i$ be the integer nearest to $tv_i$, so $w_m=q$ and $\delta=\max_i|w_i-tv_i|<1/28$. If $w$ were parallel to $v$, then $v_mw_i=qv_i$ for all $i$, so $v_m$ would divide $qv_i$ for all $i$, hence $q$ by primitivity, which is impossible as $0<q<v_m$. By Lemma~\ref{lem:two} with $k=6$, $\ML(v)\ge 1/7-\delta/2>1/7-1/56=1/8$.
+\end{proof}
+
+\begin{lemma}[A good prime]\label{lem:count}
+Let $\Pc$ consist of
+\begin{center}
+$71$, $101$, $103$, $107$, $127$, $131$, $137$, $139$, $149$, $151$, $157$, $163$, $167$, $173$, $179$,\\
+$181$, $191$, $193$, $197$, $199$, $211$, $223$, $227$, $229$, $233$, $239$, $241$.
+\end{center}
+If $v\in\ZZ_{>0}^7$ has $\ML(v)\le1/8$ and all $v_i\le28^6$, some $p\in\Pc$ divides no $v_i$.
+\end{lemma}
+\begin{proof}
+For $2\le d\le7$ some $v_i$ is divisible by $d$, since otherwise every $\nd{v_i/d}\ge1/d>1/8$. So $3$, $4$, $5$ and $7$ each divide $D=\prod_iv_i$, hence $420\mid D$. If every $p\in\Pc$ divided $D$, then $420\prod_{p\in\Pc}p$ would divide $D\le 28^{42}$. But $420\prod_{p\in\Pc}p>28^{42}$ (an exact integer comparison; the ratio is about $44.6$). Dropping $71$, $241$ or the factor $420$ reverses the inequality.
+\end{proof}
+
+\section{The per-prime statement}\label{sec:prime}
+\noindent This section states what is verified at each prime, how the verification is organized, and why a successful search implies the statement. It uses nothing from Section~\ref{sec:height}. Section~\ref{sec:assembly} uses only the statement $A(p)$.
+
+\begin{definition}
+For a prime $p$, $A(p)$ is the statement: if $v\in\ZZ^7$ is primitive, $\ML(v)\le1/8$ and $p$ divides no $v_i$, then there are $x\in\mathcal S$, a permutation $\sigma$, signs $\varepsilon_j$ and $\beta\in\ZZ$ with $6p\mid\beta v_{\sigma j}-\varepsilon_jx_j$ for all $j$.
+\end{definition}
+
+The proof of $A(p)$ has two finite stages. Both use only times with denominator dividing $6p$.
+
+\paragraph{Stage 1: modulo $p$.} Fold residues into $\{1,\dots,h\}$ by identifying $a$ with $-a$. Say that $r$ \emph{covers} $a$ if $8\min(ra\bmod p,\,p-ra\bmod p)<p$; for odd $p$ this is the same as with $\le$. Since $\ML(v)\le 1/8$, the folded residues of the speeds cover every $a\in\{1,\dots,h\}$. After multiplying by a unit we may assume that residue $1$ occurs. A depth-first search runs through the sets of at most seven residues containing $1$ that cover everything: it takes the least uncovered $a$ and branches over the residues that cover it, excluding those already tried, and the last choice is made by intersecting the coverage sets. At each leaf it checks, against a table supplied by the generator, that the set equals $u\cdot R$ up to signs for a stated unit $u$ and a stated seven-element list $R$ of distinct residues. The lists $R$ form a finite catalogue $\mathcal R_p$ (between $4$ and $133$ lists for the primes of $\Pc$). The leaf test is verified, not trusted: a wrong table makes the search return \texttt{false}. \emph{Conclusion:} there are $R\in\mathcal R_p$, a unit $u$, $\sigma$ and signs with $p\mid\varepsilon_jv_{\sigma j}-uR_j$ for all $j$. The matching of speeds to entries of $R$ is injective because the entries of $R$ are distinct residues, so coincident speeds modulo $p$ need no separate case.
+
+\paragraph{Stage 2: modulo $6$.} Fix such a label and put $w_j=\varepsilon_jv_{\sigma j}$. Let $q\in\{2,3,6\}$ and let $c\in(\ZZ/q)^7$ be the residues of $w$. By the Chinese remainder theorem, for every $0\le s<p$ and $0\le k<q$ there is an integer $M$ with $M\equiv u^{-1}qs\pmod p$ and $M\equiv pk\pmod q$, and then
+\[
+w_jM\equiv qR_js+pc_jk \pmod{pq}\qquad(1\le j\le 7).
+\]
+If for some $(k,s)$ all seven numbers on the right had folded residue $b_j$ modulo $pq$ with $8b_j>pq$, then $t=M/(pq)$ would be a strict witness. So the true vector $c$ has no such pair $(k,s)$. Moreover $c\not\equiv0$ for $q=2$ and for $q=3$, since $v$ is primitive. The check computes all $c\ne0$ modulo $2$ and modulo $3$ that survive, combines every surviving pair $(a,b)$ to $c\equiv3a+4b\pmod6$, and for every combination that also survives modulo $6$ requires that $R\in\mathcal S$ and that $c\equiv s_0R\pmod 6$ for one sign $s_0$. This is a Boolean test run over every $R\in\mathcal R_p$. Nothing from the generator enters it except the list $R$ and precomputed tables of the predicate $8b>pq$, whose every entry is checked by the kernel.
+
+\paragraph{Conclusion.} Take $\beta\equiv u^{-1}\pmod p$ and $\beta\equiv s_0\pmod6$. Since $p\ge5$, this is consistent, and $\beta v_{\sigma j}\equiv\varepsilon_jR_j$ both modulo $p$ and modulo $6$, because $\varepsilon_j^2=s_0^2=1$. With $x=R$ this is $A(p)$.
+
+\medskip At every prime of $\Pc$ the generator reports exactly six combinations surviving Stage~2: the three shapes, each with the two signs $s_0=\pm1$ (computed; the Lean theorem asserts only what $A(p)$ says). Not every prime works with this test. In an independent computation, which is not part of the proof, two separately written programs agree on which primes from $61$ to $397$ pass; $61$, $67$, $73$, $79$, $83$, $89$, $97$, $109$ and $113$ fail. This is why they are absent from $\Pc$.
+
+\section{The lift}\label{sec:lift}
+\noindent This section shows that the conclusion of $A(p)$ pins $v$ to a shape. It needs Lemma~\ref{lem:two} and $\mathrm{LR}(6)$.
+
+\begin{lemma}\label{lem:lift}
+Assume $\mathrm{LR}(6)$. Let $v\in\ZZ_{>0}^7$ be primitive with $\ML(v)\le1/8$, and let $x$, $\sigma$, $\varepsilon$, $\beta$ and a prime $p\ge61$ satisfy $6p\mid\beta v_{\sigma j}-\varepsilon_jx_j$, where $x\in\mathcal S$. Then $v_{\sigma j}=x_j$ for all $j$.
+\end{lemma}
+\begin{proof}
+Put $y_j=v_{\sigma j}$, $t=\beta/(6p)$ and $z_j=(\beta y_j-\varepsilon_jx_j)/(6p)\in\ZZ$. Then $|z_j-ty_j|=x_j/(6p)\le13/(6p)<1/28$, because $6p\ge366>364=13\cdot28$. If $z$ were not parallel to $y$, Lemma~\ref{lem:two} would give $\ML(v)=\ML(y)>1/7-1/56=1/8$. So $y_iz_j=y_jz_i$ for all $i,j$. Take $i$ the index with $x_i=1$. Expanding $6p\,(y_iz_j-y_jz_i)=0$ gives $\varepsilon_iy_j=\varepsilon_jx_jy_i$. Hence $y_i$ divides every $y_j$, so $y_i=1$ by primitivity and positivity. Then $y_j=\pm x_j$, and $y_j=x_j$ since both are positive.
+\end{proof}
+\noindent The constant $61$ is exactly what this argument requires for entries up to $13$.
+
+\section{Assembly and converse}\label{sec:assembly}
+\noindent This section combines the previous three. It imports $\mathrm{LR}(6)$ from~\cite{BS} and the statements $A(p)$, $p\in\Pc$.
+
+\paragraph{Only if.} Let $v$ be positive with $\ML(v)\le1/8$ and $g=\gcd(v_i)$. Then $v/g$ is primitive and $\ML(v/g)=\ML(v)$. By Lemma~\ref{lem:height} its entries are at most $28^6$, by Lemma~\ref{lem:count} some $p\in\Pc$ divides none of them, $A(p)$ gives a label modulo $6p$, and Lemma~\ref{lem:lift} gives $v_{\sigma j}/g=x_j$.
+
+\paragraph{If.} $\ML$ does not change under permutation or under multiplication by a positive integer, so it suffices to treat the shapes. No entry of a shape is divisible by $8$, so the time $1/8$ gives $\ML(x)\ge1/8$. For the upper bound, Dirichlet's theorem gives, for every $t$, an integer $k\le7$ with $\nd{kt}\le1/8$. For $(1,\dots,7)$ every such $k$ is a speed. For the other two shapes the missing values ($k=6$, respectively $k=2,3$) are excluded by cases on the integer nearest to $kt$; Section~\ref{sec:worked} writes this out for $(1,2,3,4,5,7,12)$.
+
+\section{The Lean development and the certificates}\label{sec:lean}
+\noindent This section records what the kernel checked, what has not been checked, and what it cost.
+
+{\sloppy \paragraph{Toolchain.} Lean~4.30.0 with Mathlib at revision \texttt{c5ea00351c28e24\allowbreak afc9f0f84379aa\allowbreak 41082b1188f}. ``Standard axioms'' means that \texttt{\#print axioms} lists nothing beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (the certificate theorems of Stage~1 list only the first and third). No \texttt{native\_decide} is used in the modules of this development; finite checks use \texttt{decide +kernel}. In Lean, $\ML(v)$ is the supremum over real $t$ of $\min_i$ \texttt{nearestIntDist}$(v_it)$.\par}
+
+\paragraph{The final statement.} With namespace \texttt{LRSpectrumFull.Sext7}, the definition \texttt{TheoremA7} reads: for all \texttt{v : Fin 7 $\to\ \ZZ$} with all entries positive and $\ML\,v\le 1/8$ there are $c$, $x\in$ \texttt{shapes7} and $\sigma$ with $0<c$ and $v(\sigma j)=c\cdot x_j$ for all $j$. It is proved as \texttt{theoremA7\_unconditional}; the module \texttt{Final7b} also proves the primitive form, the equivalence \texttt{theoremA7\_iff\_unconditional} and \texttt{ML\_shapes7\_eq\_unconditional} (each shape has $\ML=1/8$). For all four, \texttt{\#print axioms} lists exactly the three standard axioms.
+
+\paragraph{Status.} Table~\ref{tab:status} gives the state of every item. ``Built'' means that a saved build log of the author's development tree ends in success and that its axiom lines show only standard axioms. It does not mean rebuilt from a fresh checkout. In the run that built \texttt{Final7b} (exit code 0, peak memory $6\,257$\,MB), Lake reused the earlier builds of the certificates.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\caption{Status of every statement.}\label{tab:status}\\
+\toprule
+statement & Lean declaration (module) & status\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration (module) & status\\
+\midrule
+\endhead
+$\mathrm{LR}(6)$, after~\cite{BS} & \texttt{Sext6.LRC6\_sext} (\texttt{Sext6/Gen/LRC6}) & Lean, built\\
+Lemma~\ref{lem:two} & \texttt{Sext6.two\_dir\_gen} (\texttt{Gen/TwoDir}) & Lean, built\\
+Lemma~\ref{lem:height} & \texttt{Sext6.heightBound28\_of\_LRC6} (\texttt{Gen/Height}) & Lean, built\\
+Lemma~\ref{lem:count} & \texttt{count\_P27}, \texttt{exists\_good\_prime\_P27} (\texttt{Sext7/Count}) & Lean, built\\
+Soundness of Stage 1 & \texttt{K7B.chk7\_sound\_split} (\texttt{K7B/SoundP}), \texttt{K7B.label7\_of\_clean} (\texttt{K7B/Label}) & Lean, built\\
+Soundness of Stage 2 and $A(p)$ from a certificate & \texttt{mixed7\_sound}, \texttt{tierA7\_of\_cert} (\texttt{Sext7/Mixed}, \texttt{TierA}) & Lean, built\\
+$A(p)$ for all $27$ primes $p\in\Pc$ & \texttt{tierA7\_<p>} (\texttt{Sext7/TierA<p>}) & Lean, built\\
+Lemma~\ref{lem:lift} & \texttt{lift\_six\_p} (\texttt{Sext7/Lift}) & Lean, built\\
+``Only if'' \emph{assuming} $A(p)$ for all $p\in\Pc$ & \texttt{theoremA7\_cond} (\texttt{Sext7/Final7}) & Lean, built, \textbf{conditional}\\
+``Only if'' for $p=127$ not dividing any speed, primitive $v$ & \texttt{theoremA7\_partial127} (\texttt{Final7}) & Lean, built\\
+All $27$ statements $A(p)$ together & \texttt{residueData7\_P27} (\texttt{Sext7/Discharge7}) & Lean, built\\
+Theorem~\ref{thm:main}, ``only if'' and ``iff'' & \texttt{theoremA7\_unconditional}, \texttt{theoremA7prim\_unconditional}, \texttt{theoremA7\_iff\_unconditional}, \texttt{ML\_shapes7\_eq\_unconditional} (\texttt{Sext7/Final7b}) & Lean, built\\
+Theorem~\ref{thm:main}, ``if'' & \texttt{ML\_shape\_eq}, \texttt{ML\_le\_of\_dilate\_perm} (\texttt{Sext7/Converse7}) & Lean, built\\
+``iff'' \emph{assuming} \texttt{TheoremA7} & \texttt{theoremA7\_iff\_of} & Lean, built, conditional\\
+Which primes below $397$ pass the test; six survivors at each $p\in\Pc$ & none & computed, not Lean; not used\\
+Compilation into an empty directory, $22$ certificates reused & 266 modules & done (partial check)\\
+Full clean rebuild & none & \textbf{not done}\\
+\bottomrule
+\end{longtable}}
+
+\paragraph{State of the sources.} The released import closure of \texttt{Final7b} has $2\,445$ modules, of which $2\,272$ are generated certificate modules under \texttt{Sext6/K7B/P<p>}. Compared with the development tree, four unused declarations that depended on \texttt{sorry} were deleted from \texttt{BarajasSerra.lean} and \texttt{EightPlan.lean}, and comments were edited in non-certificate modules; the code outside comments is otherwise unchanged. A scan of all $2\,445$ released files, with comments and strings removed, finds no \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide} or related escape. The generated certificate modules are byte-identical to those of the development tree, except for one comment in one module at $p=127$ (a module that was recompiled below). The Rust generator is not part of the release; the soundness theorems do not depend on it.
+
+\paragraph{Partial clean check.} On 8 December 2026 the released sources were compiled with the Lean compiler into an empty directory, one module at a time, with only the prebuilt Mathlib package libraries besides that directory on the search path. Mathlib was not rebuilt. 266 modules were compiled this way, with no failure: every module of the closure except the certificate modules of $22$ primes, including all certificate modules for $p=71,101,103,107,127$, all \texttt{TierA} modules, \texttt{Discharge7}, \texttt{Converse7} and \texttt{Final7b}; also six negative-control modules at $p=71$ and $p=199$. For the other $22$ primes, $2\,179$ compiled certificate modules from the development tree were reused; for each, the hash of the source and of the compiled file was compared with the build record of the development tree and agreed. The four theorems of \texttt{Final7b} printed exactly \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. A full clean rebuild, which would also recompile the $22$ reused certificates (estimated at $31$ to $33$ hours on the same machine), has not been run.
+
+\paragraph{Review of the statements.} A separate AI session, which had not produced the code, compared (on 28 November 2026, before the comments were edited) the final Lean statements and the definitions they use with Theorem~\ref{thm:main} and found no defect in the mathematics or the statements. It read the chain from the certificates to the final theorem for two sample primes, $127$ and $241$, and read the statement of $\mathrm{LR}(6)$ and its link to the development, not the proof of that bound. As an independent numerical test, outside Lean, it searched all $98\,620\,338$ primitive multisets of seven positive integers with entries at most $44$: those with $\ML\le1/8$ are exactly the three shapes. As a negative control, removing any one shape from the accepted list leaves one unmatched hit. This is a computation over a bounded range and not part of the proof. It is not a human or referee review. The hand arguments of Stage~2, Lemma~\ref{lem:lift} and Lemma~\ref{lem:count} were checked before formalization by a second AI pass; that is not a referee's reading either.
+
+\paragraph{Certificates and cost.} For each prime a Rust program writes the Lean modules: the coverage tables, the catalogue $\mathcal R_p$, the leaf table, and the search split into subtrees small enough for one kernel evaluation. The generator is not trusted: the soundness theorems take the outcome of Boolean functions evaluated by the kernel as their only hypotheses on the data. At $p=71$ and $p=199$ the development also proves negative controls, namely that the check returns \texttt{false} when the leaf entries of one shape are removed or its multipliers are altered; at $p=71$, also when a shape is removed from the accepted list. Table~\ref{tab:primes} lists the size of each certificate. The totals over $\Pc$ are $57\,676\,558$ search nodes as counted by the generator. The time column of Table~\ref{tab:primes} is the sum, over the modules of one prime, of the build time that Lake reports for each module (which includes loading its imports), in whole seconds; we call it module time. For the $26$ primes other than $127$, recorded in one log, the figures are $2\,292$ modules, $107\,712$ seconds of module time (about $29.9$ hours) and $110\,122$ seconds (about $30.6$ hours) of summed wall time of the individual module builds. The largest peak memory was $6\,589$\,MB (at $p=131$). The certificate for $p=241$, the largest, has $239$ modules, $18\,399$ seconds of module time and peak $4\,990$\,MB. The prime $127$ was built earlier and is not in that log; its figures are reconstructed by the same rules from the saved log of each of its $19$ module builds: about $276$ seconds of module time, $294$ seconds of wall time (from the start and end times of the runs), and peak $5\,880$\,MB. For all $27$ primes this gives $2\,311$ modules, about $108\,000$ seconds ($30.0$ hours) of module time and about $110\,400$ seconds ($30.7$ hours) of summed wall time, with the largest peak $6\,589$\,MB. Gaps between runs, failed or interrupted attempts and any rebuild of Mathlib are not counted. One Lean process of this project ran at a time (one short overlap with another is known from a different part of the work), and the machine also carried other work. The final run of \texttt{Final7b} had peak memory $6\,257$\,MB. These are measurements of one run and not a benchmark.
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+$p$ & $|\mathcal R_p|$ & nodes & time s & MB & $p$ & $|\mathcal R_p|$ & nodes & time s & MB\\
+\midrule
+71 & 89 & 15\,323 & 51 & 4319 & 179 & 39 & 1\,634\,935 & 2371 & 4327\\
+101 & 133 & 91\,551 & 142 & 4140 & 181 & 37 & 1\,602\,754 & 2233 & 4222\\
+103 & 34 & 91\,373 & 112 & 3638 & 191 & 7 & 1\,990\,245 & 2923 & 4285\\
+107 & 106 & 126\,373 & 160 & 4677 & 193 & 33 & 2\,386\,358 & 4116 & 3958\\
+127$^{*}$ & 42 & 264\,445 & 276 & 5880 & 197 & 6 & 2\,454\,627 & 4042 & 4306\\
+131 & 106 & 362\,490 & 386 & 6589 & 199 & 5 & 2\,423\,295 & 3863 & 3911\\
+137 & 87 & 450\,420 & 514 & 5850 & 211 & 39 & 3\,637\,914 & 6268 & 4608\\
+139 & 52 & 491\,218 & 519 & 5044 & 223 & 5 & 4\,227\,155 & 7284 & 5270\\
+149 & 37 & 635\,455 & 703 & 5149 & 227 & 15 & 5\,309\,992 & 10754 & 5381\\
+151 & 38 & 604\,552 & 624 & 4894 & 229 & 4 & 5\,207\,823 & 10366 & 4965\\
+157 & 32 & 777\,762 & 912 & 4453 & 233 & 14 & 6\,059\,625 & 14541 & 5952\\
+163 & 31 & 1\,031\,335 & 1279 & 4527 & 239 & 6 & 6\,132\,487 & 12269 & 5333\\
+167 & 6 & 1\,042\,815 & 1165 & 4909 & 241 & 16 & 7\,308\,534 & 18399 & 4990\\
+173 & 7 & 1\,315\,702 & 1716 & 4265 &  &  &  &  & \\
+\bottomrule
+\end{tabular}
+\caption{Per prime: size of the catalogue $\mathcal R_p$, search nodes (generator count), module time in seconds, and peak resident memory in MB. $^{*}$Built earlier, outside the common log; reconstructed from its module logs. Some runs were interrupted and restarted; each module is counted once.}\label{tab:primes}
+\end{table}
+
+\section{Remarks}\label{sec:remarks}
+\paragraph{Limits.} The argument is specific to seven speeds. It uses $\mathrm{LR}(6)$, and the per-prime statement is verified only for the listed primes. It says nothing about the Lonely Runner Conjecture for larger numbers of speeds, and nothing about values of $\ML$ above $1/8$.
+
+\paragraph{The height bound.} In Lemma~\ref{lem:height} the number $28$ is the least $Q$ with $1/8+1/(2Q)\le1/7$, so this argument cannot give a smaller bound. Sharper bounds, such as the one in~\cite{R1337}, would allow smaller primes or fewer of them, at the price of formalizing the geometry of numbers they rest on.
+
+\section*{Use of AI}
+An AI system (Claude, Anthropic) produced the mathematical arguments as written here, the Lean code, the certificate generator, the computations and the text; the questions and research directions came from the author, who takes responsibility for the contents. Statements marked Lean-verified are checked by the Lean kernel and the printed axiom lists, not by the author; computed statements come from programs. The written arguments have been read by further instances of the same system, not by an independent human referee. The classification and the $6p$ device have the prior sources named in Section~\ref{sec:prior}.
+
+\begin{thebibliography}{99}
+\bibitem{BS} J.~Barajas and O.~Serra, \emph{The lonely runner with seven runners}, Electron.\ J.\ Combin.\ \textbf{15} (2008), \#R48; arXiv:0710.4495.
+\bibitem{GW} L.~Goddyn and E.~B.~Wong, \emph{Tight instances of the lonely runner}, Integers \textbf{6} (2006), \#A38.
+\bibitem{R8} M.~Rosenfeld, \emph{The lonely runner conjecture holds for eight runners}, arXiv:2509.14111v2 (2025).
+\bibitem{R1337} 1337isnot1337 (GitHub account name), \emph{solved-conjectures}, GitHub repository, \url{https://github.com/1337isnot1337/solved-conjectures}, folders \texttt{results/tight-seven-speeds} and \texttt{results/tight-eight-speeds}; unrefereed; consulted 24--25 November and 8 December 2026.
+\bibitem{Z} Y.~Zhang, preprint arXiv:2608.13599 (version~2, 31 Aug 2026; version~3, 18 Oct 2026).
+\bibitem{YGB} H.~Yi, K.~Gill, R.~Kim and B.~Bu, \emph{Barely lonely runners: four to seven speeds and short odd relations}, arXiv:2610.40694v3 (3 Dec 2026). Version~1 (28 Oct 2026), by H.~Yi, K.~Gill and B.~Bu, was titled \emph{Four runners that are barely lonely}.
+\bibitem{M} L.~Marshall, \emph{Lonely runner: the tight instances for six and seven speeds}, in \emph{ai-math-results}, folder \texttt{results/lonely-runner-tight-6-7}, \url{https://github.com/LeeMarshall1113/ai-math-results}; Zenodo concept doi:10.5281/zenodo.23748157; consulted 8 December 2026.
+\bibitem{MSS} R.-D.~Malikiosis, F.~Santos and M.~Schymura, \emph{Linearly-exponential checking is enough for the Lonely Runner Conjecture and some of its variants}, Forum Math. Sigma \textbf{13} (2025), e164; arXiv:2411.06903.
+\bibitem{F5} V.~Bonfioli, \emph{The five-speed lonely runner spectrum below $1/5$: a kernel-checked proof}, version 1.0.2, Zenodo, doi:10.5281/zenodo.24443755.
+\bibitem{NT} V.~Bonfioli, \emph{Lean 4 sources for the near-tight lonely runner papers and the six-speed classification}, version 1.0.0, Zenodo, doi:10.5281/zenodo.24531012. Its clean-checkout build did not cover the six-speed theorem.
+\bibitem{W} J.~M.~Wills, \emph{Zur simultanen homogenen diophantischen Approximation I}, Monatsh.\ Math.\ \textbf{72} (1968), 254--263.
+\end{thebibliography}
+
+\end{document}

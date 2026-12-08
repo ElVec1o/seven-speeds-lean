@@ -1,0 +1,13 @@
+import LRSpectrumFull.Sext6.K7B.P241.Base
+namespace K7B
+-- sub-root 116 : 16865 Lean nodes
+theorem g241_116 : dfsG (leafB7 241 Rl241 Dl241) T241 M241 W241 4 2512914414032184316768115840537067520 115074 10485762 = true := by decide +kernel
+-- sub-root 117 : 15919 Lean nodes
+theorem g241_117 : dfsG (leafB7 241 Rl241 Dl241) T241 M241 W241 4 1181753574342717295903935533391282176 2212226 12582914 = true := by decide +kernel
+-- sub-root 118 : 15918 Lean nodes
+theorem g241_118 : dfsG (leafB7 241 Rl241 Dl241) T241 M241 W241 4 2345638409956763041269579748133044224 6406530 545259522 = true := by decide +kernel
+-- sub-root 119 : 13937 Lean nodes
+theorem g241_119 : dfsG (leafB7 241 Rl241 Dl241) T241 M241 W241 4 1168124508294166133159572661143076864 543277442 1082130434 = true := by decide +kernel
+-- sub-root 120 : 15761 Lean nodes
+theorem g241_120 : dfsG (leafB7 241 Rl241 Dl241) T241 M241 W241 4 1173150981382275738508998509229768704 1617019266 68727865346 = true := by decide +kernel
+end K7B

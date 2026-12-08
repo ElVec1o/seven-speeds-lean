@@ -1,0 +1,6 @@
+LRSpectrumFull.Sext6.K7B.P71.NegA
+LRSpectrumFull.Sext6.K7B.P71.NegDrop
+LRSpectrumFull.Sext6.K7B.P71.NegU
+LRSpectrumFull.Sext6.K7B.P199.NegA
+LRSpectrumFull.Sext6.K7B.P199.NegDrop
+LRSpectrumFull.Sext6.K7B.P199.NegU

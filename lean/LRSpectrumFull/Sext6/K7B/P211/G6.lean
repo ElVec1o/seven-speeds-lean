@@ -1,0 +1,19 @@
+import LRSpectrumFull.Sext6.K7B.P211.Base
+namespace K7B
+-- sub-root 50 : 6352 Lean nodes
+theorem g211_50 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 10141195205976998656265697624064 958224075763071043651047014530 40564819207303340847894502572290 = true := by decide +kernel
+-- sub-root 51 : 11822 Lean nodes
+theorem g211_51 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 17896134814625132438494547804160 386 49154 = true := by decide +kernel
+-- sub-root 52 : 10663 Lean nodes
+theorem g211_52 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 76213629811870183715230005067776 16770 2129922 = true := by decide +kernel
+-- sub-root 53 : 10644 Lean nodes
+theorem g211_53 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 38184110482317954934593845985280 2113922 268468226 = true := by decide +kernel
+-- sub-root 54 : 9383 Lean nodes
+theorem g211_54 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 71086858289973801754810893991936 270549378 536903682 = true := by decide +kernel
+-- sub-root 55 : 9372 Lean nodes
+theorem g211_55 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 63457898357490611247320150310912 807420290 34359771138 = true := by decide +kernel
+-- sub-root 56 : 9261 Lean nodes
+theorem g211_56 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 38167707814966623907013371887616 35167158658 68719509506 = true := by decide +kernel
+-- sub-root 57 : 9260 Lean nodes
+theorem g211_57 : dfsG (leafB7 211 Rl211 Dl211) T211 M211 W211 4 35529968322981929632932758028288 103886635394 4398046543874 = true := by decide +kernel
+end K7B

@@ -1,0 +1,93 @@
+import LRSpectrumFull.Sext6.K7B.P167.Base
+namespace K7B
+-- sub-root 0 : 5625 Lean nodes
+theorem g167_0 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2380661857045734804684800 2 194 = true := by decide +kernel
+-- sub-root 1 : 5351 Lean nodes
+theorem g167_1 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 4798219222052751569584128 66 4226 = true := by decide +kernel
+-- sub-root 2 : 5454 Lean nodes
+theorem g167_2 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 18776654859121733356486656 4162 8322 = true := by decide +kernel
+-- sub-root 3 : 4936 Lean nodes
+theorem g167_3 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 9596309751489473741324288 12354 262274 = true := by decide +kernel
+-- sub-root 4 : 5133 Lean nodes
+theorem g167_4 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 17492228815076590985674752 274498 524418 = true := by decide +kernel
+-- sub-root 5 : 4943 Lean nodes
+theorem g167_5 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 9407530384318981044436992 798786 16777346 = true := by decide +kernel
+-- sub-root 6 : 4796 Lean nodes
+theorem g167_6 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 18096476115077111287382016 17576002 33554562 = true := by decide +kernel
+-- sub-root 7 : 4805 Lean nodes
+theorem g167_7 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 16774380106030275587211264 51130434 2147483778 = true := by decide +kernel
+-- sub-root 8 : 4801 Lean nodes
+theorem g167_8 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 16736352143129126574751744 2198614082 137438953602 = true := by decide +kernel
+-- sub-root 9 : 4705 Lean nodes
+theorem g167_9 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 14167611037286208353861632 139637567554 8796093022338 = true := by decide +kernel
+-- sub-root 10 : 4254 Lean nodes
+theorem g167_10 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 18020843185349042055938048 8935730589762 17592186044546 = true := by decide +kernel
+-- sub-root 11 : 4507 Lean nodes
+theorem g167_11 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 14129576172601398987325440 26527916634178 562949953421442 = true := by decide +kernel
+-- sub-root 12 : 4027 Lean nodes
+theorem g167_12 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 17945434057507865834291200 589477870055490 1125899906842754 = true := by decide +kernel
+-- sub-root 13 : 4033 Lean nodes
+theorem g167_13 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 13789731772774260175536128 1715377776898114 36028797018964098 = true := by decide +kernel
+-- sub-root 14 : 4018 Lean nodes
+theorem g167_14 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 19305623158256935437860864 37744174795862082 72057594037928066 = true := by decide +kernel
+-- sub-root 15 : 3838 Lean nodes
+theorem g167_15 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 16585536173009858306506752 109801768833790018 4611686018427388034 = true := by decide +kernel
+-- sub-root 16 : 3838 Lean nodes
+theorem g167_16 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 16812195931367773711630336 4721487787261177922 295147905179352825986 = true := by decide +kernel
+-- sub-root 17 : 3809 Lean nodes
+theorem g167_17 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 16132182647334524847915008 299869392966614003778 18889465931478580854914 = true := by decide +kernel
+-- sub-root 18 : 3041 Lean nodes
+theorem g167_18 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 19116582237771886747451392 19189335324445194858562 1208925819614629174706306 = true := by decide +kernel
+-- sub-root 19 : 2826 Lean nodes
+theorem g167_19 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 19305231329328849842339840 1228115154939074369564738 2417851639229258349412482 = true := by decide +kernel
+-- sub-root 20 : 5537 Lean nodes
+theorem g167_20 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2401250145004184192155648 130 16642 = true := by decide +kernel
+-- sub-root 21 : 4852 Lean nodes
+theorem g167_21 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 597307770406479880781824 16514 2097410 = true := by decide +kernel
+-- sub-root 22 : 5520 Lean nodes
+theorem g167_22 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1189669614835220185350144 2113666 134217986 = true := by decide +kernel
+-- sub-root 23 : 4608 Lean nodes
+theorem g167_23 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1957273882179665651564544 136331394 268435714 = true := by decide +kernel
+-- sub-root 24 : 5136 Lean nodes
+theorem g167_24 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1491605436570409317171200 404766850 17179869442 = true := by decide +kernel
+-- sub-root 25 : 4293 Lean nodes
+theorem g167_25 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2334991012751333423841280 17584636034 34359738626 = true := by decide +kernel
+-- sub-root 26 : 4294 Lean nodes
+theorem g167_26 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2256629248113292966100992 51944374402 2199023255810 = true := by decide +kernel
+-- sub-root 27 : 4059 Lean nodes
+theorem g167_27 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1128277730569048802983936 2250967629954 4398046511362 = true := by decide +kernel
+-- sub-root 28 : 4083 Lean nodes
+theorem g167_28 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1198154573264115168444416 6649014141058 281474976710914 = true := by decide +kernel
+-- sub-root 29 : 3713 Lean nodes
+theorem g167_29 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2077474332626423618994176 288123990851714 562949953421570 = true := by decide +kernel
+-- sub-root 30 : 3663 Lean nodes
+theorem g167_30 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1726986161730438163333120 851073944273026 36028797018964226 = true := by decide +kernel
+-- sub-root 31 : 3674 Lean nodes
+theorem g167_31 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2417778840441709203030016 36879870963236994 72057594037928194 = true := by decide +kernel
+-- sub-root 32 : 3596 Lean nodes
+theorem g167_32 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2104922781774140797878272 108937465001164930 4611686018427388162 = true := by decide +kernel
+-- sub-root 33 : 3318 Lean nodes
+theorem g167_33 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2247110584337550033289216 4720623483428552834 9223372036854776066 = true := by decide +kernel
+-- sub-root 34 : 3326 Lean nodes
+theorem g167_34 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1169599367498093293469696 13943995520283328642 590295810358705651970 = true := by decide +kernel
+-- sub-root 35 : 3017 Lean nodes
+theorem g167_35 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1793689731008440490262528 604239805878988980354 1180591620717411303682 = true := by decide +kernel
+-- sub-root 36 : 3124 Lean nodes
+theorem g167_36 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 1661832396699672214765568 1784831426596400283778 75557863725914323419394 = true := by decide +kernel
+-- sub-root 37 : 2902 Lean nodes
+theorem g167_37 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 812027956289033207808000 77342695152510723702914 151115727451828646838530 = true := by decide +kernel
+-- sub-root 38 : 2862 Lean nodes
+theorem g167_38 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 2417780158061521349378048 228458422604339370541186 9671406556917033397649666 = true := by decide +kernel
+-- sub-root 39 : 5537 Lean nodes
+theorem g167_39 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 8596547384765074655674368 386 49154 = true := by decide +kernel
+-- sub-root 40 : 4851 Lean nodes
+theorem g167_40 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 17068449220703908523933696 16770 2129922 = true := by decide +kernel
+-- sub-root 41 : 5490 Lean nodes
+theorem g167_41 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 14638814722423650800107520 2113922 134250498 = true := by decide +kernel
+-- sub-root 42 : 4583 Lean nodes
+theorem g167_42 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 8605957503622800641884160 136331650 268468226 = true := by decide +kernel
+-- sub-root 43 : 5096 Lean nodes
+theorem g167_43 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 8593580900141224345731072 404767106 17179901954 = true := by decide +kernel
+-- sub-root 44 : 4276 Lean nodes
+theorem g167_44 : dfsG (leafB7 167 Rl167 Dl167) T167 M167 W167 4 15783988582415979971084288 17584636290 34359771138 = true := by decide +kernel
+end K7B

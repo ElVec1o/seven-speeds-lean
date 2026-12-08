@@ -1,0 +1,302 @@
+import LRSpectrumFull.Sext7.TierA
+import LRSpectrumFull.Sext6.K7B.P211.Clean
+import LRSpectrumFull.Sext6.K7B.P211.Tab2_0
+import LRSpectrumFull.Sext6.K7B.P211.Tab3_0
+import LRSpectrumFull.Sext6.K7B.P211.Tab3_1
+import LRSpectrumFull.Sext6.K7B.P211.Tab3_2
+import LRSpectrumFull.Sext6.K7B.P211.Tab3_3
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_0
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_1
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_2
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_3
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_4
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_5
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_6
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_7
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_8
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_9
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_10
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_11
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_12
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_13
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_14
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_15
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_16
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_17
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_18
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_19
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_20
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_21
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_22
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_23
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_24
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_25
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_26
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_27
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_28
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_29
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_30
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_31
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_32
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_33
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_34
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_35
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_36
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_37
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_38
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_39
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_40
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_41
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_42
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_43
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_44
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_45
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_46
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_47
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_48
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_49
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_50
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_51
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_52
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_53
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_54
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_55
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_56
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_57
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_58
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_59
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_60
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_61
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_62
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_63
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_64
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_65
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_66
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_67
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_68
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_69
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_70
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_71
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_72
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_73
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_74
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_75
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_76
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_77
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_78
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_79
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_80
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_81
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_82
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_83
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_84
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_85
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_86
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_87
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_88
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_89
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_90
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_91
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_92
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_93
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_94
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_95
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_96
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_97
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_98
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_99
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_100
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_101
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_102
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_103
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_104
+import LRSpectrumFull.Sext6.K7B.P211.Tab6_105
+import LRSpectrumFull.Sext6.K7B.P211.R0
+import LRSpectrumFull.Sext6.K7B.P211.R1
+import LRSpectrumFull.Sext6.K7B.P211.R2
+/-
+# Sext7.TierA211: `TierA7 211`, from the kernel-checked generated modules of `K7B/P211`
+
+`tierA7_211 : TierA7 211` is `tierA7_of_clean` applied to
+* `K7B.cleanPrime7_211`, `K7B.repsOK211`,
+* the table range checks, glued by `wtOKs_append` (1 piece(s) for q = 2, 4 for q = 3, 106 for q = 6, split by x-range),
+* the 39 per-rep mixed checks `rep211_0 .. rep211_38`.
+The whole-table bounds `tabB*_211` are not used (see `wtab_sem`).
+-/
+namespace LRSpectrumFull
+namespace Sext7
+open K7B
+
+theorem tab2_211 : wtOKs 211 2 WT2_211 0 ((211 - 1) / 2 + 1) = true := by
+  have h : (211 - 1) / 2 + 1 = 106 := by norm_num
+  rw [h]; exact tabW2_211_0
+
+theorem tab3_211 : wtOKs 211 3 WT3_211 0 ((211 - 1) / 2 + 1) = true := by
+  have a1 := wtOKs_append 211 3 WT3_211 0 27 54 tabW3_211_0 tabW3_211_27 (by norm_num) (by norm_num)
+  have a2 := wtOKs_append 211 3 WT3_211 0 54 81 a1 tabW3_211_54 (by norm_num) (by norm_num)
+  have a3 := wtOKs_append 211 3 WT3_211 0 81 106 a2 tabW3_211_81 (by norm_num) (by norm_num)
+  have h : (211 - 1) / 2 + 1 = 106 := by norm_num
+  rw [h]; exact a3
+
+theorem tab6_211 : wtOKs 211 6 WT6_211 0 ((211 - 1) / 2 + 1) = true := by
+  have a1 := wtOKs_append 211 6 WT6_211 0 1 2 tabW6_211_0 tabW6_211_1 (by norm_num) (by norm_num)
+  have a2 := wtOKs_append 211 6 WT6_211 0 2 3 a1 tabW6_211_2 (by norm_num) (by norm_num)
+  have a3 := wtOKs_append 211 6 WT6_211 0 3 4 a2 tabW6_211_3 (by norm_num) (by norm_num)
+  have a4 := wtOKs_append 211 6 WT6_211 0 4 5 a3 tabW6_211_4 (by norm_num) (by norm_num)
+  have a5 := wtOKs_append 211 6 WT6_211 0 5 6 a4 tabW6_211_5 (by norm_num) (by norm_num)
+  have a6 := wtOKs_append 211 6 WT6_211 0 6 7 a5 tabW6_211_6 (by norm_num) (by norm_num)
+  have a7 := wtOKs_append 211 6 WT6_211 0 7 8 a6 tabW6_211_7 (by norm_num) (by norm_num)
+  have a8 := wtOKs_append 211 6 WT6_211 0 8 9 a7 tabW6_211_8 (by norm_num) (by norm_num)
+  have a9 := wtOKs_append 211 6 WT6_211 0 9 10 a8 tabW6_211_9 (by norm_num) (by norm_num)
+  have a10 := wtOKs_append 211 6 WT6_211 0 10 11 a9 tabW6_211_10 (by norm_num) (by norm_num)
+  have a11 := wtOKs_append 211 6 WT6_211 0 11 12 a10 tabW6_211_11 (by norm_num) (by norm_num)
+  have a12 := wtOKs_append 211 6 WT6_211 0 12 13 a11 tabW6_211_12 (by norm_num) (by norm_num)
+  have a13 := wtOKs_append 211 6 WT6_211 0 13 14 a12 tabW6_211_13 (by norm_num) (by norm_num)
+  have a14 := wtOKs_append 211 6 WT6_211 0 14 15 a13 tabW6_211_14 (by norm_num) (by norm_num)
+  have a15 := wtOKs_append 211 6 WT6_211 0 15 16 a14 tabW6_211_15 (by norm_num) (by norm_num)
+  have a16 := wtOKs_append 211 6 WT6_211 0 16 17 a15 tabW6_211_16 (by norm_num) (by norm_num)
+  have a17 := wtOKs_append 211 6 WT6_211 0 17 18 a16 tabW6_211_17 (by norm_num) (by norm_num)
+  have a18 := wtOKs_append 211 6 WT6_211 0 18 19 a17 tabW6_211_18 (by norm_num) (by norm_num)
+  have a19 := wtOKs_append 211 6 WT6_211 0 19 20 a18 tabW6_211_19 (by norm_num) (by norm_num)
+  have a20 := wtOKs_append 211 6 WT6_211 0 20 21 a19 tabW6_211_20 (by norm_num) (by norm_num)
+  have a21 := wtOKs_append 211 6 WT6_211 0 21 22 a20 tabW6_211_21 (by norm_num) (by norm_num)
+  have a22 := wtOKs_append 211 6 WT6_211 0 22 23 a21 tabW6_211_22 (by norm_num) (by norm_num)
+  have a23 := wtOKs_append 211 6 WT6_211 0 23 24 a22 tabW6_211_23 (by norm_num) (by norm_num)
+  have a24 := wtOKs_append 211 6 WT6_211 0 24 25 a23 tabW6_211_24 (by norm_num) (by norm_num)
+  have a25 := wtOKs_append 211 6 WT6_211 0 25 26 a24 tabW6_211_25 (by norm_num) (by norm_num)
+  have a26 := wtOKs_append 211 6 WT6_211 0 26 27 a25 tabW6_211_26 (by norm_num) (by norm_num)
+  have a27 := wtOKs_append 211 6 WT6_211 0 27 28 a26 tabW6_211_27 (by norm_num) (by norm_num)
+  have a28 := wtOKs_append 211 6 WT6_211 0 28 29 a27 tabW6_211_28 (by norm_num) (by norm_num)
+  have a29 := wtOKs_append 211 6 WT6_211 0 29 30 a28 tabW6_211_29 (by norm_num) (by norm_num)
+  have a30 := wtOKs_append 211 6 WT6_211 0 30 31 a29 tabW6_211_30 (by norm_num) (by norm_num)
+  have a31 := wtOKs_append 211 6 WT6_211 0 31 32 a30 tabW6_211_31 (by norm_num) (by norm_num)
+  have a32 := wtOKs_append 211 6 WT6_211 0 32 33 a31 tabW6_211_32 (by norm_num) (by norm_num)
+  have a33 := wtOKs_append 211 6 WT6_211 0 33 34 a32 tabW6_211_33 (by norm_num) (by norm_num)
+  have a34 := wtOKs_append 211 6 WT6_211 0 34 35 a33 tabW6_211_34 (by norm_num) (by norm_num)
+  have a35 := wtOKs_append 211 6 WT6_211 0 35 36 a34 tabW6_211_35 (by norm_num) (by norm_num)
+  have a36 := wtOKs_append 211 6 WT6_211 0 36 37 a35 tabW6_211_36 (by norm_num) (by norm_num)
+  have a37 := wtOKs_append 211 6 WT6_211 0 37 38 a36 tabW6_211_37 (by norm_num) (by norm_num)
+  have a38 := wtOKs_append 211 6 WT6_211 0 38 39 a37 tabW6_211_38 (by norm_num) (by norm_num)
+  have a39 := wtOKs_append 211 6 WT6_211 0 39 40 a38 tabW6_211_39 (by norm_num) (by norm_num)
+  have a40 := wtOKs_append 211 6 WT6_211 0 40 41 a39 tabW6_211_40 (by norm_num) (by norm_num)
+  have a41 := wtOKs_append 211 6 WT6_211 0 41 42 a40 tabW6_211_41 (by norm_num) (by norm_num)
+  have a42 := wtOKs_append 211 6 WT6_211 0 42 43 a41 tabW6_211_42 (by norm_num) (by norm_num)
+  have a43 := wtOKs_append 211 6 WT6_211 0 43 44 a42 tabW6_211_43 (by norm_num) (by norm_num)
+  have a44 := wtOKs_append 211 6 WT6_211 0 44 45 a43 tabW6_211_44 (by norm_num) (by norm_num)
+  have a45 := wtOKs_append 211 6 WT6_211 0 45 46 a44 tabW6_211_45 (by norm_num) (by norm_num)
+  have a46 := wtOKs_append 211 6 WT6_211 0 46 47 a45 tabW6_211_46 (by norm_num) (by norm_num)
+  have a47 := wtOKs_append 211 6 WT6_211 0 47 48 a46 tabW6_211_47 (by norm_num) (by norm_num)
+  have a48 := wtOKs_append 211 6 WT6_211 0 48 49 a47 tabW6_211_48 (by norm_num) (by norm_num)
+  have a49 := wtOKs_append 211 6 WT6_211 0 49 50 a48 tabW6_211_49 (by norm_num) (by norm_num)
+  have a50 := wtOKs_append 211 6 WT6_211 0 50 51 a49 tabW6_211_50 (by norm_num) (by norm_num)
+  have a51 := wtOKs_append 211 6 WT6_211 0 51 52 a50 tabW6_211_51 (by norm_num) (by norm_num)
+  have a52 := wtOKs_append 211 6 WT6_211 0 52 53 a51 tabW6_211_52 (by norm_num) (by norm_num)
+  have a53 := wtOKs_append 211 6 WT6_211 0 53 54 a52 tabW6_211_53 (by norm_num) (by norm_num)
+  have a54 := wtOKs_append 211 6 WT6_211 0 54 55 a53 tabW6_211_54 (by norm_num) (by norm_num)
+  have a55 := wtOKs_append 211 6 WT6_211 0 55 56 a54 tabW6_211_55 (by norm_num) (by norm_num)
+  have a56 := wtOKs_append 211 6 WT6_211 0 56 57 a55 tabW6_211_56 (by norm_num) (by norm_num)
+  have a57 := wtOKs_append 211 6 WT6_211 0 57 58 a56 tabW6_211_57 (by norm_num) (by norm_num)
+  have a58 := wtOKs_append 211 6 WT6_211 0 58 59 a57 tabW6_211_58 (by norm_num) (by norm_num)
+  have a59 := wtOKs_append 211 6 WT6_211 0 59 60 a58 tabW6_211_59 (by norm_num) (by norm_num)
+  have a60 := wtOKs_append 211 6 WT6_211 0 60 61 a59 tabW6_211_60 (by norm_num) (by norm_num)
+  have a61 := wtOKs_append 211 6 WT6_211 0 61 62 a60 tabW6_211_61 (by norm_num) (by norm_num)
+  have a62 := wtOKs_append 211 6 WT6_211 0 62 63 a61 tabW6_211_62 (by norm_num) (by norm_num)
+  have a63 := wtOKs_append 211 6 WT6_211 0 63 64 a62 tabW6_211_63 (by norm_num) (by norm_num)
+  have a64 := wtOKs_append 211 6 WT6_211 0 64 65 a63 tabW6_211_64 (by norm_num) (by norm_num)
+  have a65 := wtOKs_append 211 6 WT6_211 0 65 66 a64 tabW6_211_65 (by norm_num) (by norm_num)
+  have a66 := wtOKs_append 211 6 WT6_211 0 66 67 a65 tabW6_211_66 (by norm_num) (by norm_num)
+  have a67 := wtOKs_append 211 6 WT6_211 0 67 68 a66 tabW6_211_67 (by norm_num) (by norm_num)
+  have a68 := wtOKs_append 211 6 WT6_211 0 68 69 a67 tabW6_211_68 (by norm_num) (by norm_num)
+  have a69 := wtOKs_append 211 6 WT6_211 0 69 70 a68 tabW6_211_69 (by norm_num) (by norm_num)
+  have a70 := wtOKs_append 211 6 WT6_211 0 70 71 a69 tabW6_211_70 (by norm_num) (by norm_num)
+  have a71 := wtOKs_append 211 6 WT6_211 0 71 72 a70 tabW6_211_71 (by norm_num) (by norm_num)
+  have a72 := wtOKs_append 211 6 WT6_211 0 72 73 a71 tabW6_211_72 (by norm_num) (by norm_num)
+  have a73 := wtOKs_append 211 6 WT6_211 0 73 74 a72 tabW6_211_73 (by norm_num) (by norm_num)
+  have a74 := wtOKs_append 211 6 WT6_211 0 74 75 a73 tabW6_211_74 (by norm_num) (by norm_num)
+  have a75 := wtOKs_append 211 6 WT6_211 0 75 76 a74 tabW6_211_75 (by norm_num) (by norm_num)
+  have a76 := wtOKs_append 211 6 WT6_211 0 76 77 a75 tabW6_211_76 (by norm_num) (by norm_num)
+  have a77 := wtOKs_append 211 6 WT6_211 0 77 78 a76 tabW6_211_77 (by norm_num) (by norm_num)
+  have a78 := wtOKs_append 211 6 WT6_211 0 78 79 a77 tabW6_211_78 (by norm_num) (by norm_num)
+  have a79 := wtOKs_append 211 6 WT6_211 0 79 80 a78 tabW6_211_79 (by norm_num) (by norm_num)
+  have a80 := wtOKs_append 211 6 WT6_211 0 80 81 a79 tabW6_211_80 (by norm_num) (by norm_num)
+  have a81 := wtOKs_append 211 6 WT6_211 0 81 82 a80 tabW6_211_81 (by norm_num) (by norm_num)
+  have a82 := wtOKs_append 211 6 WT6_211 0 82 83 a81 tabW6_211_82 (by norm_num) (by norm_num)
+  have a83 := wtOKs_append 211 6 WT6_211 0 83 84 a82 tabW6_211_83 (by norm_num) (by norm_num)
+  have a84 := wtOKs_append 211 6 WT6_211 0 84 85 a83 tabW6_211_84 (by norm_num) (by norm_num)
+  have a85 := wtOKs_append 211 6 WT6_211 0 85 86 a84 tabW6_211_85 (by norm_num) (by norm_num)
+  have a86 := wtOKs_append 211 6 WT6_211 0 86 87 a85 tabW6_211_86 (by norm_num) (by norm_num)
+  have a87 := wtOKs_append 211 6 WT6_211 0 87 88 a86 tabW6_211_87 (by norm_num) (by norm_num)
+  have a88 := wtOKs_append 211 6 WT6_211 0 88 89 a87 tabW6_211_88 (by norm_num) (by norm_num)
+  have a89 := wtOKs_append 211 6 WT6_211 0 89 90 a88 tabW6_211_89 (by norm_num) (by norm_num)
+  have a90 := wtOKs_append 211 6 WT6_211 0 90 91 a89 tabW6_211_90 (by norm_num) (by norm_num)
+  have a91 := wtOKs_append 211 6 WT6_211 0 91 92 a90 tabW6_211_91 (by norm_num) (by norm_num)
+  have a92 := wtOKs_append 211 6 WT6_211 0 92 93 a91 tabW6_211_92 (by norm_num) (by norm_num)
+  have a93 := wtOKs_append 211 6 WT6_211 0 93 94 a92 tabW6_211_93 (by norm_num) (by norm_num)
+  have a94 := wtOKs_append 211 6 WT6_211 0 94 95 a93 tabW6_211_94 (by norm_num) (by norm_num)
+  have a95 := wtOKs_append 211 6 WT6_211 0 95 96 a94 tabW6_211_95 (by norm_num) (by norm_num)
+  have a96 := wtOKs_append 211 6 WT6_211 0 96 97 a95 tabW6_211_96 (by norm_num) (by norm_num)
+  have a97 := wtOKs_append 211 6 WT6_211 0 97 98 a96 tabW6_211_97 (by norm_num) (by norm_num)
+  have a98 := wtOKs_append 211 6 WT6_211 0 98 99 a97 tabW6_211_98 (by norm_num) (by norm_num)
+  have a99 := wtOKs_append 211 6 WT6_211 0 99 100 a98 tabW6_211_99 (by norm_num) (by norm_num)
+  have a100 := wtOKs_append 211 6 WT6_211 0 100 101 a99 tabW6_211_100 (by norm_num) (by norm_num)
+  have a101 := wtOKs_append 211 6 WT6_211 0 101 102 a100 tabW6_211_101 (by norm_num) (by norm_num)
+  have a102 := wtOKs_append 211 6 WT6_211 0 102 103 a101 tabW6_211_102 (by norm_num) (by norm_num)
+  have a103 := wtOKs_append 211 6 WT6_211 0 103 104 a102 tabW6_211_103 (by norm_num) (by norm_num)
+  have a104 := wtOKs_append 211 6 WT6_211 0 104 105 a103 tabW6_211_104 (by norm_num) (by norm_num)
+  have a105 := wtOKs_append 211 6 WT6_211 0 105 106 a104 tabW6_211_105 (by norm_num) (by norm_num)
+  have h : (211 - 1) / 2 + 1 = 106 := by norm_num
+  rw [h]; exact a105
+
+theorem mix211 : ∀ j < Rl211.length, repOKA shapesN 211 WT2_211 WT3_211 WT6_211 (Rl211.getD j []) = true := by
+  intro j hj
+  have hl : Rl211.length = 39 := by decide +kernel
+  rw [hl] at hj
+  interval_cases j
+  · exact rep211_0
+  · exact rep211_1
+  · exact rep211_2
+  · exact rep211_3
+  · exact rep211_4
+  · exact rep211_5
+  · exact rep211_6
+  · exact rep211_7
+  · exact rep211_8
+  · exact rep211_9
+  · exact rep211_10
+  · exact rep211_11
+  · exact rep211_12
+  · exact rep211_13
+  · exact rep211_14
+  · exact rep211_15
+  · exact rep211_16
+  · exact rep211_17
+  · exact rep211_18
+  · exact rep211_19
+  · exact rep211_20
+  · exact rep211_21
+  · exact rep211_22
+  · exact rep211_23
+  · exact rep211_24
+  · exact rep211_25
+  · exact rep211_26
+  · exact rep211_27
+  · exact rep211_28
+  · exact rep211_29
+  · exact rep211_30
+  · exact rep211_31
+  · exact rep211_32
+  · exact rep211_33
+  · exact rep211_34
+  · exact rep211_35
+  · exact rep211_36
+  · exact rep211_37
+  · exact rep211_38
+
+theorem tierA7_211 : TierA7 211 :=
+  tierA7_of_clean 211 (by norm_num) (by norm_num) Rl211 repsOK211 cleanPrime7_211 WT2_211 WT3_211 WT6_211
+    tab2_211 tab3_211 tab6_211 mix211
+
+end Sext7
+end LRSpectrumFull
+
+#print axioms LRSpectrumFull.Sext7.tierA7_211

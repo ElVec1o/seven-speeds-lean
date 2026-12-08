@@ -1,0 +1,15 @@
+import LRSpectrumFull.Sext6.K7B.P229.Base
+namespace K7B
+-- sub-root 31 : 13536 Lean nodes
+theorem g229_31 : dfsG (leafB7 229 Rl229 Dl229) T229 M229 W229 4 1290437371975643348878753859108864 3162242 134217986 = true := by decide +kernel
+-- sub-root 32 : 11695 Lean nodes
+theorem g229_32 : dfsG (leafB7 229 Rl229 Dl229) T229 M229 W229 4 2351806302582748496713030765117440 137379970 268435714 = true := by decide +kernel
+-- sub-root 33 : 13477 Lean nodes
+theorem g229_33 : dfsG (leafB7 229 Rl229 Dl229) T229 M229 W229 4 2106774644542684598122258632802304 405815426 17179869442 = true := by decide +kernel
+-- sub-root 34 : 11108 Lean nodes
+theorem g229_34 : dfsG (leafB7 229 Rl229 Dl229) T229 M229 W229 4 2534975630986003591793228405276672 17585684610 34359738626 = true := by decide +kernel
+-- sub-root 35 : 13329 Lean nodes
+theorem g229_35 : dfsG (leafB7 229 Rl229 Dl229) T229 M229 W229 4 2511173758445637963510901045723136 51945422978 2199023255810 = true := by decide +kernel
+-- sub-root 36 : 10499 Lean nodes
+theorem g229_36 : dfsG (leafB7 229 Rl229 Dl229) T229 M229 W229 4 1916359658041227764446822632783872 2250968678530 4398046511362 = true := by decide +kernel
+end K7B

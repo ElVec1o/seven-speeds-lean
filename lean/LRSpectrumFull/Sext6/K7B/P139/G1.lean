@@ -1,0 +1,183 @@
+import LRSpectrumFull.Sext6.K7B.P139.Base
+namespace K7B
+-- sub-root 77 : 2952 Lean nodes
+theorem g139_77 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 560601674172938059776 8487298 16793602 = true := by decide +kernel
+-- sub-root 78 : 2775 Lean nodes
+theorem g139_78 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 562185199886913241088 8503682 20971522 = true := by decide +kernel
+-- sub-root 79 : 2703 Lean nodes
+theorem g139_79 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 409993694265520160768 12697986 553648130 = true := by decide +kernel
+-- sub-root 80 : 2718 Lean nodes
+theorem g139_80 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 524212022238172413952 549568898 1090519042 = true := by decide +kernel
+-- sub-root 81 : 2723 Lean nodes
+theorem g139_81 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 483914938270922833920 1623310722 68736253954 = true := by decide +kernel
+-- sub-root 82 : 2702 Lean nodes
+theorem g139_82 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 265950255927912300544 70342787458 137455730690 = true := by decide +kernel
+-- sub-root 83 : 2696 Lean nodes
+theorem g139_83 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 230255283572361396224 207781740930 8796109799426 = true := by decide +kernel
+-- sub-root 84 : 2298 Lean nodes
+theorem g139_84 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 487230700579556687872 9003874763138 17592202821634 = true := by decide +kernel
+-- sub-root 85 : 2295 Lean nodes
+theorem g139_85 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 265887240726019833856 26596060807554 2251799830462466 = true := by decide +kernel
+-- sub-root 86 : 2358 Lean nodes
+theorem g139_86 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 414107732821341634560 2278395874492802 4503599644147714 = true := by decide +kernel
+-- sub-root 87 : 2308 Lean nodes
+theorem g139_87 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 376667057252759240704 6781995501863298 288230376168488962 = true := by decide +kernel
+-- sub-root 88 : 2147 Lean nodes
+theorem g139_88 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 485645416184524308480 295012371653575042 576460752320200706 = true := by decide +kernel
+-- sub-root 89 : 2138 Lean nodes
+theorem g139_89 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 556567531356418998272 871473123956998530 36893488147435880450 = true := by decide +kernel
+-- sub-root 90 : 2125 Lean nodes
+theorem g139_90 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 559270275752244805632 37764961271376101762 73786976294854983682 = true := by decide +kernel
+-- sub-root 91 : 2932 Lean nodes
+theorem g139_91 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 551596865140243300352 25264514 1073758210 = true := by decide +kernel
+-- sub-root 92 : 2928 Lean nodes
+theorem g139_92 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 538303082867504185344 25280898 1074790402 = true := by decide +kernel
+-- sub-root 93 : 2486 Lean nodes
+theorem g139_93 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 330228477172404715520 26329474 1075838978 = true := by decide +kernel
+-- sub-root 94 : 2776 Lean nodes
+theorem g139_94 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 399840756729668173824 28426626 1207959554 = true := by decide +kernel
+-- sub-root 95 : 2198 Lean nodes
+theorem g139_95 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 533096606154635608064 162644354 1342177282 = true := by decide +kernel
+-- sub-root 96 : 2181 Lean nodes
+theorem g139_96 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 549715450664971141120 431079810 18253611010 = true := by decide +kernel
+-- sub-root 97 : 1938 Lean nodes
+theorem g139_97 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 238575563307334238208 17610948994 35433480194 = true := by decide +kernel
+-- sub-root 98 : 1941 Lean nodes
+theorem g139_98 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 235968259549957193728 51970687362 2200096997378 = true := by decide +kernel
+-- sub-root 99 : 1908 Lean nodes
+theorem g139_99 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 469154524999182188544 2250993942914 4399120252930 = true := by decide +kernel
+-- sub-root 100 : 1871 Lean nodes
+theorem g139_100 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 531093103279918284800 6649040454018 281476050452482 = true := by decide +kernel
+-- sub-root 101 : 1866 Lean nodes
+theorem g139_101 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 256864699035680768000 288124017164674 562951027163138 = true := by decide +kernel
+-- sub-root 102 : 1877 Lean nodes
+theorem g139_102 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 173719234763001167872 851073970585986 36028798092705794 = true := by decide +kernel
+-- sub-root 103 : 1915 Lean nodes
+theorem g139_103 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 399840617127026360320 36879870989549954 72057595111669762 = true := by decide +kernel
+-- sub-root 104 : 1748 Lean nodes
+theorem g139_104 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 395359501104265035776 108937465027477890 4611686019501129730 = true := by decide +kernel
+-- sub-root 105 : 1242 Lean nodes
+theorem g139_105 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 455284556417831272448 4720623483454865794 9223372037928517634 = true := by decide +kernel
+-- sub-root 106 : 1143 Lean nodes
+theorem g139_106 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 552175016377092931584 13943995520309641602 590295810359779393538 = true := by decide +kernel
+-- sub-root 107 : 2708 Lean nodes
+theorem g139_107 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 431461132944483024896 1099006338 2147500034 = true := by decide +kernel
+-- sub-root 108 : 2632 Lean nodes
+theorem g139_108 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 433044130893413744640 1099022722 2151677954 = true := by decide +kernel
+-- sub-root 109 : 2548 Lean nodes
+theorem g139_109 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1018722353033346285568 1103217026 2684354562 = true := by decide +kernel
+-- sub-root 110 : 2412 Lean nodes
+theorem g139_110 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 945087588447288295424 1640087938 70866960386 = true := by decide +kernel
+-- sub-root 111 : 2422 Lean nodes
+theorem g139_111 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 708658813968183197696 70359564674 139586437122 = true := by decide +kernel
+-- sub-root 112 : 2413 Lean nodes
+theorem g139_112 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 691405521335247437824 207798518146 8798240505858 = true := by decide +kernel
+-- sub-root 113 : 2162 Lean nodes
+theorem g139_113 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 948403278185885597696 9003891540354 17594333528066 = true := by decide +kernel
+-- sub-root 114 : 2152 Lean nodes
+theorem g139_114 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 727037933687403446272 26596077584770 2251801961168898 = true := by decide +kernel
+-- sub-root 115 : 2087 Lean nodes
+theorem g139_115 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1004389647481769558016 2278395891270018 4503601774854146 = true := by decide +kernel
+-- sub-root 116 : 2082 Lean nodes
+theorem g139_116 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 985395713892429070336 6781995518640514 288230378299195394 = true := by decide +kernel
+-- sub-root 117 : 1763 Lean nodes
+theorem g139_117 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 946813527608976736256 295012371670352258 576460754450907138 = true := by decide +kernel
+-- sub-root 118 : 1852 Lean nodes
+theorem g139_118 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 999275950858233184256 871473123973775746 36893488149566586882 = true := by decide +kernel
+-- sub-root 119 : 1762 Lean nodes
+theorem g139_119 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1020424981999642476544 37764961271392878978 73786976296985690114 = true := by decide +kernel
+-- sub-root 120 : 2704 Lean nodes
+theorem g139_120 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 510127495475544195072 3246489986 274877923330 = true := by decide +kernel
+-- sub-root 121 : 2564 Lean nodes
+theorem g139_121 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 502489918544731439104 3246506370 274882101250 = true := by decide +kernel
+-- sub-root 122 : 2517 Lean nodes
+theorem g139_122 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 954139063052674269184 3250700674 275414777858 = true := by decide +kernel
+-- sub-root 123 : 2429 Lean nodes
+theorem g139_123 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1101846931466236198912 3787571586 343597383682 = true := by decide +kernel
+-- sub-root 124 : 2347 Lean nodes
+theorem g139_124 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 787325141316550000640 72507048322 412316860418 = true := by decide +kernel
+-- sub-root 125 : 2349 Lean nodes
+theorem g139_125 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 769820210054971785216 209946001794 9070970929154 = true := by decide +kernel
+-- sub-root 126 : 2135 Lean nodes
+theorem g139_126 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1091615811120170795008 9006039024002 17867063951362 = true := by decide +kernel
+-- sub-root 127 : 2167 Lean nodes
+theorem g139_127 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 796480924191676170240 26598225068418 2252074691592194 = true := by decide +kernel
+-- sub-root 128 : 2146 Lean nodes
+theorem g139_128 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 935485153649374527488 2278398038753666 4503874505277442 = true := by decide +kernel
+-- sub-root 129 : 2016 Lean nodes
+theorem g139_129 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 916524996987043446784 6781997666124162 288230651029618690 = true := by decide +kernel
+-- sub-root 130 : 1678 Lean nodes
+theorem g139_130 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1099249379812215619584 295012373817835906 576461027181330434 = true := by decide +kernel
+-- sub-root 131 : 1824 Lean nodes
+theorem g139_131 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1082265733848808554496 871473126121259394 36893488422297010178 = true := by decide +kernel
+-- sub-root 132 : 1724 Lean nodes
+theorem g139_132 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1089904581765898436608 37764961273540362626 73786976569716113410 = true := by decide +kernel
+-- sub-root 133 : 2503 Lean nodes
+theorem g139_133 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 272520050910668259328 278124396930 549755830274 = true := by decide +kernel
+-- sub-root 134 : 2577 Lean nodes
+theorem g139_134 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 265024320330483630080 278124413314 549760008194 = true := by decide +kernel
+-- sub-root 135 : 2485 Lean nodes
+theorem g139_135 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 712062649619820052480 278128607618 550292684802 = true := by decide +kernel
+-- sub-root 136 : 2496 Lean nodes
+theorem g139_136 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 785840896056885248000 278665478530 618475290626 = true := by decide +kernel
+-- sub-root 137 : 2406 Lean nodes
+theorem g139_137 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 863311220655053078528 347384955266 687194767362 = true := by decide +kernel
+-- sub-root 138 : 2410 Lean nodes
+theorem g139_138 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 827323517076260257792 484823908738 9345848836098 = true := by decide +kernel
+-- sub-root 139 : 1812 Lean nodes
+theorem g139_139 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 780364362506759569408 9280916930946 18141941858306 = true := by decide +kernel
+-- sub-root 140 : 1882 Lean nodes
+theorem g139_140 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 854164445004762710016 26873102975362 2252349569499138 = true := by decide +kernel
+-- sub-root 141 : 1791 Lean nodes
+theorem g139_141 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 716320802234677854208 2278672916660610 4504149383184386 = true := by decide +kernel
+-- sub-root 142 : 1673 Lean nodes
+theorem g139_142 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 678880125664831209472 6782272544031106 288230925907525634 = true := by decide +kernel
+-- sub-root 143 : 1687 Lean nodes
+theorem g139_143 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 790159675503932342272 295012648695742850 576461302059237378 = true := by decide +kernel
+-- sub-root 144 : 1668 Lean nodes
+theorem g139_144 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 858492230789986516992 871473400999166338 36893488697174917122 = true := by decide +kernel
+-- sub-root 145 : 1678 Lean nodes
+theorem g139_145 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 854709922628700733440 37764961548418269570 73786976844594020354 = true := by decide +kernel
+-- sub-root 146 : 2367 Lean nodes
+theorem g139_146 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 588562164664235982848 827880210818 70368744194050 = true := by decide +kernel
+-- sub-root 147 : 2635 Lean nodes
+theorem g139_147 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 580924605874759008256 827880227202 70368748371970 = true := by decide +kernel
+-- sub-root 148 : 2504 Lean nodes
+theorem g139_148 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1027962046771635421184 827884421506 70369281048578 = true := by decide +kernel
+-- sub-root 149 : 2290 Lean nodes
+theorem g139_149 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1101882943838815780864 828421292418 70437463654402 = true := by decide +kernel
+-- sub-root 150 : 2376 Lean nodes
+theorem g139_150 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 865759846239837356032 897140769154 70506183131138 = true := by decide +kernel
+-- sub-root 151 : 2318 Lean nodes
+theorem g139_151 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 848218891127431888896 1034579722626 79164837199874 = true := by decide +kernel
+-- sub-root 152 : 1696 Lean nodes
+theorem g139_152 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1096263486971050983424 9830672744834 87960930222082 = true := by decide +kernel
+-- sub-root 153 : 1655 Lean nodes
+theorem g139_153 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 874915593930788569088 27422858789250 2322168557862914 = true := by decide +kernel
+-- sub-root 154 : 1778 Lean nodes
+theorem g139_154 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1013919822287922528256 2279222672474498 4573968371548162 = true := by decide +kernel
+-- sub-root 155 : 1765 Lean nodes
+theorem g139_155 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 994923637996132499456 6782822299844994 288300744895889410 = true := by decide +kernel
+-- sub-root 156 : 1750 Lean nodes
+theorem g139_156 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1103897107340081496064 295013198451556738 576531121047601154 = true := by decide +kernel
+-- sub-root 157 : 1715 Lean nodes
+theorem g139_157 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1156088752753735630848 871473950754980226 36893558516163280898 = true := by decide +kernel
+-- sub-root 158 : 1705 Lean nodes
+theorem g139_158 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 1168303208481858519040 37764962098174083458 73787046663582384130 = true := by decide +kernel
+-- sub-root 159 : 2308 Lean nodes
+theorem g139_159 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 251830435130722222080 71196624388482 140737488371714 = true := by decide +kernel
+-- sub-root 160 : 2445 Lean nodes
+theorem g139_160 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 243614146747771650048 71196624404866 140737492549634 = true := by decide +kernel
+-- sub-root 161 : 2463 Lean nodes
+theorem g139_161 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 695273142870856433664 71196628599170 140738025226242 = true := by decide +kernel
+-- sub-root 162 : 2283 Lean nodes
+theorem g139_162 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 769186435174318997504 71197165470082 140806207832066 = true := by decide +kernel
+-- sub-root 163 : 2168 Lean nodes
+theorem g139_163 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 823679465392142548992 71265884946818 140874927308802 = true := by decide +kernel
+-- sub-root 164 : 2149 Lean nodes
+theorem g139_164 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 842950928687134932992 71403323900290 149533581377538 = true := by decide +kernel
+-- sub-root 165 : 1540 Lean nodes
+theorem g139_165 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 758954329665830912000 80199416922498 158329674399746 = true := by decide +kernel
+-- sub-root 166 : 1654 Lean nodes
+theorem g139_166 : dfsG (leafB7 139 Rl139 Dl139) T139 M139 W139 4 832754183465449029632 97791602966914 2392537302040578 = true := by decide +kernel
+end K7B

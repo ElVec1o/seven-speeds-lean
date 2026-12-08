@@ -1,0 +1,71 @@
+import LRSpectrumFull.Sext6.K7B.P179.Base
+namespace K7B
+-- sub-root 0 : 7182 Lean nodes
+theorem g179_0 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 76181197691219297693597696 2 194 = true := by decide +kernel
+-- sub-root 1 : 7083 Lean nodes
+theorem g179_1 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 308285524375361268832272384 66 4226 = true := by decide +kernel
+-- sub-root 2 : 6886 Lean nodes
+theorem g179_2 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1200480162164071786747002880 4162 8322 = true := by decide +kernel
+-- sub-root 3 : 7040 Lean nodes
+theorem g179_3 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 616569284816827850025861120 12354 262274 = true := by decide +kernel
+-- sub-root 4 : 6487 Lean nodes
+theorem g179_4 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1178721305083646268206481408 274498 524418 = true := by decide +kernel
+-- sub-root 5 : 6157 Lean nodes
+theorem g179_5 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 612943835523507931152646144 798786 16777346 = true := by decide +kernel
+-- sub-root 6 : 6075 Lean nodes
+theorem g179_6 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1159371611118302545011802112 17576002 33554562 = true := by decide +kernel
+-- sub-root 7 : 6119 Lean nodes
+theorem g179_7 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1002216595044860459644616704 51130434 2147483778 = true := by decide +kernel
+-- sub-root 8 : 6119 Lean nodes
+theorem g179_8 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1077157322947835593618358272 2198614082 137438953602 = true := by decide +kernel
+-- sub-root 9 : 5991 Lean nodes
+theorem g179_9 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1072333577771174901531541504 139637567554 8796093022338 = true := by decide +kernel
+-- sub-root 10 : 5983 Lean nodes
+theorem g179_10 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 906703140389439751774535680 8935730589762 562949953421442 = true := by decide +kernel
+-- sub-root 11 : 5424 Lean nodes
+theorem g179_11 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1154538008751055278448836608 571885684011074 1125899906842754 = true := by decide +kernel
+-- sub-root 12 : 5672 Lean nodes
+theorem g179_12 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 886156456152111312139190272 1697785590853698 36028797018964098 = true := by decide +kernel
+-- sub-root 13 : 5326 Lean nodes
+theorem g179_13 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1148497069145885983520063488 37726582609817666 72057594037928066 = true := by decide +kernel
+-- sub-root 14 : 5323 Lean nodes
+theorem g179_14 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 883734218186833154313027584 109784176647745602 2305843009213694082 = true := by decide +kernel
+-- sub-root 15 : 5328 Lean nodes
+theorem g179_15 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1214984025156254871031119872 2415627185861439554 4611686018427388034 = true := by decide +kernel
+-- sub-root 16 : 4950 Lean nodes
+theorem g179_16 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1062662240353554523307900928 7027313204288827458 295147905179352825986 = true := by decide +kernel
+-- sub-root 17 : 4948 Lean nodes
+theorem g179_17 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1075961383636002607760146432 302175218383641653314 18889465931478580854914 = true := by decide +kernel
+-- sub-root 18 : 4898 Lean nodes
+theorem g179_18 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1033650280372786027584028672 19191641149862222508098 1208925819614629174706306 = true := by decide +kernel
+-- sub-root 19 : 4056 Lean nodes
+theorem g179_19 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1135190766220873221586026496 1228117460764491397214274 2417851639229258349412482 = true := by decide +kernel
+-- sub-root 20 : 3973 Lean nodes
+theorem g179_20 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1224648938711468370399592448 3645969099993749746626626 77371252455336267181195394 = true := by decide +kernel
+-- sub-root 21 : 4017 Lean nodes
+theorem g179_21 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 1235534786736594309649268736 81017221555330016927821890 154742504910672534362390658 = true := by decide +kernel
+-- sub-root 22 : 7701 Lean nodes
+theorem g179_22 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 118472405906099205612503040 130 8450 = true := by decide +kernel
+-- sub-root 23 : 6652 Lean nodes
+theorem g179_23 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 154212428488183114922721280 8322 16642 = true := by decide +kernel
+-- sub-root 24 : 6636 Lean nodes
+theorem g179_24 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 151107486341614939054014464 24706 1048834 = true := by decide +kernel
+-- sub-root 25 : 5753 Lean nodes
+theorem g179_25 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 38457807201943035672788992 1073282 2097410 = true := by decide +kernel
+-- sub-root 26 : 6621 Lean nodes
+theorem g179_26 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 75547273556147822915485696 3170434 134217986 = true := by decide +kernel
+-- sub-root 27 : 5382 Lean nodes
+theorem g179_27 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 144839720407963692024463360 137388162 268435714 = true := by decide +kernel
+-- sub-root 28 : 5369 Lean nodes
+theorem g179_28 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 134775186197295196595552256 405823618 17179869442 = true := by decide +kernel
+-- sub-root 29 : 5323 Lean nodes
+theorem g179_29 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 149747451664787546109378560 17585692802 34359738626 = true := by decide +kernel
+-- sub-root 30 : 5327 Lean nodes
+theorem g179_30 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 144445419233242485171945472 51945431170 2199023255810 = true := by decide +kernel
+-- sub-root 31 : 5106 Lean nodes
+theorem g179_31 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 113482025613484328793145344 2250968686722 4398046511362 = true := by decide +kernel
+-- sub-root 32 : 5104 Lean nodes
+theorem g179_32 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 72192023455602964305018880 6649015197826 281474976710914 = true := by decide +kernel
+-- sub-root 33 : 4638 Lean nodes
+theorem g179_33 : dfsG (leafB7 179 Rl179 Dl179) T179 M179 W179 4 134029056880198523348320256 288123991908482 562949953421570 = true := by decide +kernel
+end K7B
