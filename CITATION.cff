@@ -4,10 +4,11 @@ title: "Seven speeds with loneliness at most 1/8: a Lean 4 proof of the classifi
 abstract: >-
   Lean 4 sources and a short paper: a formal proof that seven positive integer speeds have maximum loneliness
   at most 1/8 exactly when they are a multiple of one of three known sets. The mathematical statement was
-  announced earlier by others and no priority is claimed for it. Not peer reviewed; full clean rebuild pending.
+  announced earlier by others and no priority is claimed for it. All modules rebuilt from source (Mathlib prebuilt). Not peer reviewed.
 authors:
   - family-names: Bonfioli
     given-names: Vico
     alias: ElVec1o
 license: CC-BY-4.0
-version: 1.0.0
+version: 1.0.1
+doi: 10.5281/zenodo.24980247

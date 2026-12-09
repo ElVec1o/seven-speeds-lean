@@ -43,14 +43,10 @@ Also used or related:
 
 - The theorems were built in the author's development tree; the printed axioms are `propext`, `Classical.choice`,
   `Quot.sound`.
-- **A full clean rebuild is pending** (estimated at about 31 hours).
-- **Partial clean check, 8 December 2026:** the sources in `lean/` were compiled by `lean` into an empty directory,
-  one module at a time, with only prebuilt Mathlib libraries besides it: 266 modules of the closure, no failure, plus the six
-  negative-control modules. That is everything in the closure except the certificate modules of 22 primes.
-  The four main theorems printed exactly `propext`, `Classical.choice`, `Quot.sound`.
-  The 2,179 certificate modules of those 22 primes were **reused** from the development tree
-  (`lean/reused_in_check.txt`); their sources here are byte-identical to the sources of the reused compiled files
-  (source and compiled-file hashes compared with the build records). Mathlib was not rebuilt.
+- **Full clean rebuild, 9 December 2026: passed.** All 2,445 modules of the closure and the six negative-control
+  modules were compiled from source on GitHub Actions, with only prebuilt Mathlib besides them (Mathlib was not
+  rebuilt). The four main theorems printed exactly `propext`, `Classical.choice`, `Quot.sound`.
+  [Run](https://github.com/ElVec1o/seven-speeds-lean/actions/runs/48101831850); record in `build-record/`.
 - The `lake` project in `lean/` and `scripts/build_serial.sh` were tried on the first three modules of the list only
   (on a copy, with an existing Mathlib build), not on the whole closure. `lake exe cache get` was not tried from
   this project.
@@ -68,6 +64,8 @@ Also used or related:
 | `lean/negative_controls.txt` | six modules proving that damaged certificates are rejected (not in the closure) |
 | `lean/reused_in_check.txt` | the modules reused, not recompiled, in the partial clean check |
 | `scripts/build_serial.sh` | one-module-at-a-time build |
+| `.github/workflows/`, `scripts/ci/` | the parallel clean rebuild on GitHub Actions |
+| `build-record/` | module ledger, axiom lines and negative-control logs of the clean rebuild |
 
 `SHA256SUMS` lists every file; check with `shasum -a 256 -c SHA256SUMS`.
 

@@ -1,0 +1,4 @@
+'LRSpectrumFull.Sext7.theoremA7_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRSpectrumFull.Sext7.theoremA7prim_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRSpectrumFull.Sext7.theoremA7_iff_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LRSpectrumFull.Sext7.ML_shapes7_eq_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
