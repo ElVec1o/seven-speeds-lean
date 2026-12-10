@@ -1,10 +1,10 @@
 {
   "title": "Seven speeds with loneliness at most 1/8: a Lean 4 proof of the classification",
   "upload_type": "software",
-  "description": "<p>Lean 4 sources and a short paper. For seven positive integer speeds, the maximum loneliness is at most 1/8 if and only if the speeds are, up to order, a positive integer multiple of (1,...,7), (1,2,3,4,5,7,12) or (1,4,5,6,7,11,13). This statement was announced earlier by L. Marshall (29 October 2026, computer-assisted, unrefereed), also appears in the 1337isnot1337/solved-conjectures repository, and follows from the seven-speed classification of Yi, Gill, Kim and Bu (arXiv:2610.40694v3); no priority is claimed for it. The contribution is a formal proof in Lean 4. The 6p grid test and lifting argument used are those of 1337isnot1337. Not peer reviewed. All modules were rebuilt from source on 9 December 2026 (Mathlib prebuilt). An AI system (Claude, Anthropic) produced the code, computations and text; the questions and research directions came from the author.</p>",
+  "description": "<p>Lean 4 sources and a short paper. For seven positive integer speeds, the maximum loneliness is at most 1/8 if and only if the speeds are, up to order, a positive integer multiple of (1,...,7), (1,2,3,4,5,7,12) or (1,4,5,6,7,11,13). This statement was announced earlier by L. Marshall (29 October 2026, computer-assisted, unrefereed), also appears in the 1337isnot1337/solved-conjectures repository and in a computer-assisted draft in the Alswek123/lonely-runner-two-replacements repository (folder equality, 26 November 2026), and follows from the seven-speed classification of Yi, Gill, Kim and Bu (arXiv:2610.40694v3); no priority is claimed for it. The contribution is a formal proof in Lean 4. The 6p grid test and lifting argument used are those of 1337isnot1337. Not peer reviewed. All modules were rebuilt from source on 9 December 2026 (Mathlib prebuilt). An AI system (Claude, Anthropic) produced the code, computations and text; the questions and research directions came from the author.</p>",
   "creators": [{"name": "Bonfioli, Vico"}],
   "license": "cc-by-4.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "access_right": "open",
   "keywords": ["lonely runner conjecture", "Diophantine approximation", "formal verification", "Lean 4"]
 }
