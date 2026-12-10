@@ -25,7 +25,10 @@ The classification of seven positive integer speeds with ML <= 1/8 was announced
 29 October 2026, computer-assisted, unrefereed), and also appears in the
 [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) repository (November 2026);
 the full seven-speed classification below 1/7 appears in Yi, Gill, Kim and Bu
-([arXiv:2610.40694](https://arxiv.org/abs/2610.40694), v3). As far as we found on 8 December 2026, none of these has a
+([arXiv:2610.40694](https://arxiv.org/abs/2610.40694), v3, Theorem 15.9 and Corollary 15.10). A computer-assisted proof
+draft of the six- and seven-speed equality cases also appears in
+[Alswek123/lonely-runner-two-replacements](https://github.com/Alswek123/lonely-runner-two-replacements), folder
+`equality` (26 November 2026, prepared with OpenAI Codex, awaiting external review). As far as we found on 8 December 2026, none of these has a
 complete formal proof; the contribution of this repository is a Lean 4 proof of the statement and of its converse.
 **We claim no priority for the mathematical statement.**
 
